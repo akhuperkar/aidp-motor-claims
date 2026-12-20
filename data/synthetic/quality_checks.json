@@ -1,0 +1,97 @@
+{
+  "organization": "Juniper Coast General Insurance",
+  "dataClassification": "Fully synthetic",
+  "seed": 2042,
+  "asOf": "2026-12-01T00:00:00Z",
+  "quality": {
+    "rawEvents": 2818,
+    "acceptedEvents": 2817,
+    "duplicateEvents": 1,
+    "rawContacts": 1866,
+    "acceptedContacts": 1865,
+    "orphanContacts": 1,
+    "joinedClaims": 727,
+    "policyRows": 650
+  },
+  "kpis": {
+    "open": 61,
+    "atRisk": 12,
+    "overdue": 17,
+    "repeatContacts": 41,
+    "totalClaims": 727
+  },
+  "checks": {
+    "uniqueClaimGrain": true,
+    "quarantineCountsReconciled": true,
+    "branchQueueReconciled": true,
+    "matureEdaDenominatorReconciled": true,
+    "chronologicalHoldout": true,
+    "heroExceptionAvailable": true
+  },
+  "hero": {
+    "id": "CLM-1042",
+    "policyId": "POL-1042",
+    "branch": "Pune",
+    "product": "Private Car Own Damage",
+    "ageDays": 4.62,
+    "score": 0.561545430861309,
+    "band": "At risk",
+    "dueAt": "2026-12-03T09:00:00Z",
+    "scoreAt": "2026-11-28T09:00:00Z",
+    "docPending": true,
+    "docPending48h": true,
+    "contacts48h": 3,
+    "contactsToDate": 4,
+    "evidence": [
+      {
+        "at": "2026-11-26T09:00:00Z",
+        "source": "Fast Track",
+        "id": "FT-1042-01",
+        "description": "Motor own-damage claim registered in Fast Track.",
+        "after48h": false
+      },
+      {
+        "at": "2026-11-26T10:00:00Z",
+        "source": "Fast Track",
+        "id": "FT-1042-02",
+        "description": "Garage repair estimate recorded as outstanding.",
+        "after48h": false
+      },
+      {
+        "at": "2026-11-26T16:00:00Z",
+        "source": "Genesys",
+        "id": "GX-1042-01",
+        "description": "Customer confirmed the vehicle is at the repair garage.",
+        "after48h": false
+      },
+      {
+        "at": "2026-11-27T16:00:00Z",
+        "source": "Genesys",
+        "id": "GX-1042-02",
+        "description": "Customer asked whether the repair estimate reached the claims desk.",
+        "after48h": false
+      },
+      {
+        "at": "2026-11-28T05:00:00Z",
+        "source": "Genesys",
+        "id": "GX-1042-03",
+        "description": "Customer followed up again for the estimate status and a callback time.",
+        "after48h": false
+      },
+      {
+        "at": "2026-11-29T09:00:00Z",
+        "source": "Genesys",
+        "id": "GX-1042-04",
+        "description": "Customer reported the garage still had to submit the estimate and requested a callback.",
+        "after48h": true
+      }
+    ],
+    "recommendedAction": "Assign a claim handler to request the garage repair estimate and draft a customer callback update for review.",
+    "processStatus": "OPEN"
+  },
+  "sourceSha256": {
+    "fast_track_events.csv": "7d5f2961ca1dfcf1bd5c331901f4e7ed396e3b13f0d60f5075c2cdade774c020",
+    "genesys_contacts.csv": "ad008f4de122418632b29904f52ba056b150c266db3ce72de6cc9a46e184f748",
+    "policy_snapshot.csv": "d2bb245a59b9363d9b9a9cbd9999b8df67a36a5373c9a4db0171da1136f1d5e5"
+  }
+}

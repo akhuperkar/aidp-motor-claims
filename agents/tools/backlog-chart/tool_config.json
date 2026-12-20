@@ -1,0 +1,20 @@
+{
+  "displayName": "Juniper Coast Open Claims Backlog Chart",
+  "description": "Shows the open motor backlog as three reconciled status bars and a short explanation when a comparison helps.",
+  "tools": [
+    {
+      "toolClassName": "JuniperBacklogChart",
+      "displayName": "Open Claims Backlog Chart",
+      "description": "Use by default for a portfolio backlog overview, risk split or workload comparison, even without a chart request. Copy all five inputs from one READY Portfolio_Snapshot row. Return the OAChart and summary together. Skip text-only, single-count, case, approval and procedure replies.",
+      "version": "1.0.0",
+      "schema": [
+        {"name": "fixture_id", "type": "string", "description": "Verified Juniper Coast fixture ID from the SQL row."},
+        {"name": "as_of_date", "type": "string", "description": "Gold snapshot UTC date as YYYY-MM-DD from the same SQL row."},
+        {"name": "open_claims", "type": "number", "description": "Total open claims in the SQL row."},
+        {"name": "overdue_claims", "type": "number", "description": "Open claims past the target in the SQL row."},
+        {"name": "at_risk_claims", "type": "number", "description": "Open claims in the at-risk band in the SQL row."}
+      ],
+      "conf": {}
+    }
+  ]
+}

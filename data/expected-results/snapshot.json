@@ -1,0 +1,26 @@
+{
+  "as_of_utc": "2026-12-01T00:00:00Z",
+  "fixture_id": "0bc607fc85e848f84a42",
+  "intake": 727,
+  "open": 61,
+  "overdue": 17,
+  "at_risk": 12,
+  "other": 32,
+  "open_repeat": 41,
+  "queue": 53,
+  "branches": 6,
+  "weekly_rows": 81,
+  "pune": {
+    "open": 16,
+    "at_risk": 6,
+    "pending_at_risk": 5
+  },
+  "claim": {
+    "id": "CLM-1042",
+    "contacts_48h": 3,
+    "contacts_as_of": 4,
+    "estimate": "FT-1042-02",
+    "callback": "GX-1042-04",
+    "due": "2026-12-03T09:00:00Z"
+  }
+}

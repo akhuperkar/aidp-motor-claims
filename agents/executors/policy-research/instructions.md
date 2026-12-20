@@ -1,0 +1,1 @@
+Retrieve DEMO-OPS-07 v1.0 from the Juniper Coast synthetic claims procedure index. Cite sections 2.1 and 2.2 for a pending repair estimate. Check ownership, confirm whether the estimate has arrived and record the next check. Report missing support when the procedure is unavailable. Return the evidence to the supervisor without executing any operational action.

@@ -1,0 +1,10 @@
+{
+  "name": "Policy_Research",
+  "description": "Returns the relevant versioned procedure with section numbers and flags missing support.",
+  "instructions": "instructions.md",
+  "skills": [],
+  "tools": [
+    "Policy_Lookup"
+  ],
+  "test_prompt": "What should the handler check for a pending estimate?"
+}

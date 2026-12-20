@@ -1,0 +1,623 @@
+1
+00:00:00,600 --> 00:00:03,791
+Four contacts, and the repair estimate is still missing.
+
+2
+00:00:03,905 --> 00:00:06,205
+With sixty-one claims open, how does a team
+
+3
+00:00:06,247 --> 00:00:08,767
+spot this one before it becomes overdue?
+
+4
+00:00:10,264 --> 00:00:13,634
+This is a motor insurance example, using synthetic data.
+
+5
+00:00:16,150 --> 00:00:17,932
+Imagine starting your day here.
+
+6
+00:00:18,025 --> 00:00:20,483
+This offline prototype brings the claims that need
+
+7
+00:00:20,525 --> 00:00:23,158
+attention to the top of a handler's worklist.
+
+8
+00:00:26,219 --> 00:00:28,716
+Let's narrow the list to Pune, and look at the claims
+
+9
+00:00:28,758 --> 00:00:31,682
+still within their deadline, but already at risk.
+
+10
+00:00:34,752 --> 00:00:36,588
+Here's claim ten forty-two.
+
+11
+00:00:36,702 --> 00:00:39,656
+We can see the contact history and the missing estimate.
+
+12
+00:00:39,768 --> 00:00:42,985
+Before we act, how do we know we can trust that information?
+
+13
+00:00:46,150 --> 00:00:49,953
+Let's open Oracle AI Data Platform and start a fresh run.
+
+14
+00:00:50,054 --> 00:00:52,129
+The five steps on this screen bring together
+
+15
+00:00:52,171 --> 00:00:54,469
+the records we need to answer that question.
+
+16
+00:00:57,888 --> 00:01:00,695
+Each step waits for the one before it to succeed.
+
+17
+00:01:00,788 --> 00:01:03,995
+We'll skip the waiting time and follow the results of this run.
+
+18
+00:01:07,150 --> 00:01:08,915
+Think about how a claim arrives.
+
+19
+00:01:09,020 --> 00:01:11,236
+The repair process records an event.
+
+20
+00:01:11,340 --> 00:01:14,097
+A service representative logs a conversation.
+
+21
+00:01:14,200 --> 00:01:17,344
+A policy record tells us what the claim relates to.
+
+22
+00:01:18,359 --> 00:01:20,054
+The first layer, called Bronze,
+
+23
+00:01:20,096 --> 00:01:22,169
+keeps those source records together.
+
+24
+00:01:22,283 --> 00:01:24,267
+We check that the files belong to the same
+
+25
+00:01:24,309 --> 00:01:26,553
+snapshot before using any of them.
+
+26
+00:01:29,150 --> 00:01:31,582
+In Silver, we match the events and contacts
+
+27
+00:01:31,624 --> 00:01:34,498
+to the right claim. Look at the quality checks.
+
+28
+00:01:34,597 --> 00:01:36,538
+One event was recorded twice.
+
+29
+00:01:36,638 --> 00:01:39,128
+One contact couldn't be linked to a claim.
+
+30
+00:01:40,791 --> 00:01:43,212
+Setting those records aside gives us a timeline
+
+31
+00:01:43,254 --> 00:01:45,524
+we can follow. Across this example,
+
+32
+00:01:45,566 --> 00:01:48,099
+we have seven hundred and twenty-seven claims.
+
+33
+00:01:51,150 --> 00:01:54,861
+The Gold layer gives different teams a useful view of that history.
+
+34
+00:01:54,966 --> 00:01:57,117
+Executives can see the portfolio.
+
+35
+00:01:57,221 --> 00:01:59,540
+Branch managers can compare workloads.
+
+36
+00:01:59,644 --> 00:02:02,311
+Weekly intake shows when the claims arrived.
+
+37
+00:02:03,749 --> 00:02:07,584
+And the action register gives handlers a list of cases to review.
+
+38
+00:02:07,699 --> 00:02:10,407
+The risk score looks at the first forty-eight hours,
+
+39
+00:02:10,449 --> 00:02:14,258
+so later information cannot influence that early assessment.
+
+40
+00:02:17,150 --> 00:02:18,849
+Here's what the agent can look up.
+
+41
+00:02:18,950 --> 00:02:20,674
+Let's run the check for our claim.
+
+42
+00:02:20,773 --> 00:02:23,040
+We see three contacts in the first forty-eight
+
+43
+00:02:23,082 --> 00:02:25,316
+hours, and four by the time of our review.
+
+44
+00:02:29,008 --> 00:02:31,990
+That difference will matter when we get to the handler's report.
+
+45
+00:02:35,150 --> 00:02:37,376
+The last step publishes the four business
+
+46
+00:02:37,418 --> 00:02:40,562
+tables to Oracle Autonomous AI Lakehouse.
+
+47
+00:02:40,667 --> 00:02:43,553
+It reads them back and checks that the values match.
+
+48
+00:02:45,768 --> 00:02:48,818
+With all five steps complete, we can use those tables
+
+49
+00:02:48,860 --> 00:02:51,985
+in analytics and in the investigation that follows.
+
+50
+00:02:55,150 --> 00:02:57,276
+In Oracle Analytics, the team can see
+
+51
+00:02:57,318 --> 00:02:59,540
+the size of the backlog at a glance.
+
+52
+00:02:59,641 --> 00:03:02,079
+Seventeen claims are already overdue.
+
+53
+00:03:02,179 --> 00:03:05,153
+Another twelve are at risk, with time left to act.
+
+54
+00:03:09,537 --> 00:03:12,745
+Let's ask the assistant to show open claims by branch.
+
+55
+00:03:12,837 --> 00:03:16,445
+Pune has the largest backlog, with sixteen open cases.
+
+56
+00:03:20,805 --> 00:03:23,072
+Select Pune and open the review queue.
+
+57
+00:03:23,177 --> 00:03:25,200
+Now we see fifteen cases.
+
+58
+00:03:25,304 --> 00:03:27,671
+That's a smaller number. The queue includes
+
+59
+00:03:27,713 --> 00:03:30,496
+only the claims that meet the review criteria.
+
+60
+00:03:34,904 --> 00:03:36,279
+Here's our claim again.
+
+61
+00:03:36,393 --> 00:03:39,282
+When we compare branches, which number should we use?
+
+62
+00:03:39,393 --> 00:03:41,979
+That's where a shared business definition helps.
+
+63
+00:03:45,150 --> 00:03:46,708
+Let's build an ontology.
+
+64
+00:03:46,809 --> 00:03:48,668
+Think of it as a way to explain what these
+
+65
+00:03:48,710 --> 00:03:50,995
+tables mean and how they fit together.
+
+66
+00:03:53,626 --> 00:03:56,346
+We'll choose the same four tables we just published.
+
+67
+00:03:56,438 --> 00:03:58,646
+Then we'll add a short business glossary.
+
+68
+00:03:58,738 --> 00:04:01,983
+It explains terms like open, overdue, and at risk.
+
+69
+00:04:04,621 --> 00:04:06,231
+Now we can start enrichment.
+
+70
+00:04:06,337 --> 00:04:08,266
+The platform examines the tables
+
+71
+00:04:08,308 --> 00:04:11,040
+and suggests descriptions and relationships.
+
+72
+00:04:11,143 --> 00:04:13,875
+We'll look at the result once that process finishes.
+
+73
+00:04:16,529 --> 00:04:20,049
+Here we can inspect how one branch connects to several claims.
+
+74
+00:04:20,163 --> 00:04:23,262
+We check that the branch and the reporting snapshot match.
+
+75
+00:04:25,916 --> 00:04:29,605
+For Pune, we use all sixteen open claims to calculate the rate.
+
+76
+00:04:29,706 --> 00:04:33,279
+We use the review queue when we want to see the individual cases.
+
+77
+00:04:35,928 --> 00:04:37,386
+With the relationships reviewed,
+
+78
+00:04:37,428 --> 00:04:39,985
+we can deploy the ontology for analysis.
+
+79
+00:04:43,150 --> 00:04:45,649
+Here's another way to explore those connections.
+
+80
+00:04:45,755 --> 00:04:48,380
+We built this interactive graph in a Spark notebook,
+
+81
+00:04:48,422 --> 00:04:50,726
+using the reviewed relationships and live
+
+82
+00:04:50,768 --> 00:04:53,022
+queries against the published tables.
+
+83
+00:04:56,052 --> 00:04:57,638
+Let's maximise the view.
+
+84
+00:04:57,752 --> 00:05:00,219
+Expand the branches, then choose Pune.
+
+85
+00:05:00,331 --> 00:05:03,917
+Now we can move from the branch to the claims behind its numbers.
+
+86
+00:05:06,938 --> 00:05:08,853
+Open claim ten forty-two.
+
+87
+00:05:08,954 --> 00:05:11,431
+Expand the evidence and select this event.
+
+88
+00:05:11,531 --> 00:05:14,760
+It records that the repair estimate is still outstanding.
+
+89
+00:05:17,776 --> 00:05:20,234
+We can see the case. What we don't yet know is
+
+90
+00:05:20,276 --> 00:05:22,971
+how common that problem is across the branch.
+
+91
+00:05:26,150 --> 00:05:29,123
+In Agent Hub, we'll ask the Deep Insights agent which
+
+92
+00:05:29,165 --> 00:05:32,850
+branch has the highest proportion of open claims at risk.
+
+93
+00:05:36,528 --> 00:05:38,539
+We'll also ask how much it contributes
+
+94
+00:05:38,581 --> 00:05:40,526
+to the portfolio, and how many of those
+
+95
+00:05:40,568 --> 00:05:43,062
+claims are still waiting for a repair estimate.
+
+96
+00:05:46,763 --> 00:05:48,928
+The agent can use the business definitions
+
+97
+00:05:48,970 --> 00:05:51,217
+and the relationships we just reviewed.
+
+98
+00:05:51,318 --> 00:05:54,508
+Notice how the visual comparison helps us read the answer.
+
+99
+00:05:58,174 --> 00:06:01,356
+Six of Pune's sixteen open claims are at risk.
+
+100
+00:06:01,448 --> 00:06:03,481
+That's thirty-seven and a half percent.
+
+101
+00:06:03,574 --> 00:06:06,856
+Across the entire portfolio, there are twelve at risk.
+
+102
+00:06:06,948 --> 00:06:08,581
+Pune accounts for half of them.
+
+103
+00:06:12,272 --> 00:06:15,570
+Five of those six Pune cases are waiting for estimates.
+
+104
+00:06:15,676 --> 00:06:18,239
+That gives the team a specific group to investigate.
+
+105
+00:06:18,343 --> 00:06:20,984
+It doesn't tell us yet why each case is delayed.
+
+106
+00:06:24,150 --> 00:06:25,950
+So how do we turn that finding into
+
+107
+00:06:25,992 --> 00:06:28,275
+a practical next step for the handler?
+
+108
+00:06:28,389 --> 00:06:31,081
+Here's the no-code workflow in Agent Builder.
+
+109
+00:06:33,474 --> 00:06:35,396
+The supervisor receives the question
+
+110
+00:06:35,438 --> 00:06:37,583
+and directs it to the right specialist.
+
+111
+00:06:37,684 --> 00:06:39,619
+Claims Evidence can look up a case,
+
+112
+00:06:39,661 --> 00:06:42,699
+read its timeline, or retrieve a portfolio summary.
+
+113
+00:06:45,077 --> 00:06:48,435
+Policy Research finds the relevant operating procedure.
+
+114
+00:06:48,527 --> 00:06:51,497
+The supervisor brings both sets of evidence together.
+
+115
+00:06:53,897 --> 00:06:56,396
+Two reusable skills guide the response.
+
+116
+00:06:56,501 --> 00:06:59,014
+One helps explain the backlog with a chart.
+
+117
+00:06:59,117 --> 00:07:00,635
+The other prepares the handler's
+
+118
+00:07:00,677 --> 00:07:02,983
+report and pauses for human review.
+
+119
+00:07:05,380 --> 00:07:07,049
+We can test a single tool here,
+
+120
+00:07:07,091 --> 00:07:09,545
+then try the conversation in the playground.
+
+121
+00:07:09,659 --> 00:07:12,012
+Once deployed, the agent card describes
+
+122
+00:07:12,054 --> 00:07:14,811
+the service and how an application can reach it.
+
+123
+00:07:17,200 --> 00:07:19,983
+Let's use the chat connection in Agent Copilot.
+
+124
+00:07:23,150 --> 00:07:25,046
+We'll start a new conversation and ask
+
+125
+00:07:25,088 --> 00:07:27,958
+how our open claims are split by risk status.
+
+126
+00:07:29,895 --> 00:07:32,510
+The agent chooses a chart for the comparison.
+
+127
+00:07:32,616 --> 00:07:34,831
+Select the twelve at-risk cases.
+
+128
+00:07:34,935 --> 00:07:36,543
+This is the part of the backlog where
+
+129
+00:07:36,585 --> 00:07:38,968
+an early check could still make a difference.
+
+130
+00:07:40,912 --> 00:07:43,985
+Now we'll ask for a review of claim ten forty-two.
+
+131
+00:07:47,150 --> 00:07:50,430
+As the report comes together, remember that fourth contact.
+
+132
+00:07:50,531 --> 00:07:52,020
+It was a callback request,
+
+133
+00:07:52,062 --> 00:07:54,385
+recorded after the early risk assessment.
+
+134
+00:07:54,485 --> 00:07:57,791
+The handler needs to see it alongside the original evidence.
+
+135
+00:08:00,439 --> 00:08:01,971
+Here are the case details.
+
+136
+00:08:02,064 --> 00:08:04,259
+At the time of this snapshot, the estimate was
+
+137
+00:08:04,301 --> 00:08:06,697
+outstanding and the next deadline was the third
+
+138
+00:08:06,739 --> 00:08:09,684
+of December, at nine in the morning, universal time.
+
+139
+00:08:12,335 --> 00:08:14,162
+We can trace that finding to the repair
+
+140
+00:08:14,204 --> 00:08:16,278
+event and check the service history.
+
+141
+00:08:16,383 --> 00:08:19,653
+The report also points to the procedure for an outstanding
+
+142
+00:08:19,695 --> 00:08:22,646
+estimate and for verifying who owns the case.
+
+143
+00:08:25,312 --> 00:08:27,546
+The proposal is to confirm ownership,
+
+144
+00:08:27,588 --> 00:08:30,385
+check the estimate, and record the next follow-up.
+
+145
+00:08:30,499 --> 00:08:31,966
+It's waiting for the handler.
+
+146
+00:08:35,150 --> 00:08:36,906
+We'll review the proposal reference,
+
+147
+00:08:36,948 --> 00:08:39,476
+then approve that follow-up in this conversation.
+
+148
+00:08:39,577 --> 00:08:40,918
+Here's the acknowledgement.
+
+149
+00:08:43,696 --> 00:08:46,429
+This is a simulation. No claim is changed,
+
+150
+00:08:46,471 --> 00:08:49,991
+no message goes to a customer, and no payment is authorised.
+
+151
+00:08:53,150 --> 00:08:54,992
+We started with a missing estimate.
+
+152
+00:08:55,097 --> 00:08:57,375
+The team found the branch, traced the evidence,
+
+153
+00:08:57,417 --> 00:08:59,066
+and agreed on the next check.
+
+154
+00:09:02,344 --> 00:09:04,341
+The same claim history can help teams
+
+155
+00:09:04,383 --> 00:09:06,825
+spot repeated calls and missed callbacks.
+
+156
+00:09:06,939 --> 00:09:09,182
+Each time, the handler decides.

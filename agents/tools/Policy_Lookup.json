@@ -1,0 +1,17 @@
+{
+  "name": "Policy_Lookup",
+  "type": "Knowledge base",
+  "description": "Retrieve only the sample procedure and cite both sections.",
+  "definition": "rag-corpus/DEMO-OPS-07.txt",
+  "test_defaults": {
+    "query": "What do DEMO-OPS-07 sections 2.1 and 2.2 require for a pending estimate?"
+  },
+  "expected": "Current estimate and ownership checks with both section numbers.",
+  "parameters": {
+    "query": "string"
+  },
+  "configuration": {
+    "index": "jc_claims_policy",
+    "include_references": true
+  }
+}

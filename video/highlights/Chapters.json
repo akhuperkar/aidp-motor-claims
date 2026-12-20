@@ -1,0 +1,44 @@
+[
+  {
+    "start": 0,
+    "end": 23.5,
+    "title": "CLM-1042 and the missing estimate",
+    "focus": "Open the offline worklist and follow the recorded contacts."
+  },
+  {
+    "start": 23.5,
+    "end": 39.5,
+    "title": "One claim across five workflow steps",
+    "focus": "See the isolated Oracle AI Data Platform workflow finish and compare the early contacts with the full timeline."
+  },
+  {
+    "start": 39.5,
+    "end": 51,
+    "title": "Which claims still have time?",
+    "focus": "Read the overdue and at-risk groups separately in Oracle Analytics."
+  },
+  {
+    "start": 51,
+    "end": 76,
+    "title": "From a branch to a repair event",
+    "focus": "Follow the reviewed ontology relationships in a custom Spark notebook graph."
+  },
+  {
+    "start": 76,
+    "end": 103.5,
+    "title": "Compare six branches in Agent Hub",
+    "focus": "Check the branch and portfolio denominators in the Deep Insights answer."
+  },
+  {
+    "start": 103.5,
+    "end": 140,
+    "title": "The handler’s review",
+    "focus": "Move from the no-code workflow to deployed Chat and check the callback against the report."
+  },
+  {
+    "start": 140,
+    "end": 163,
+    "title": "A simulated follow-up",
+    "focus": "Match the proposal to its acknowledgement and confirm that the claim stays unchanged."
+  }
+]

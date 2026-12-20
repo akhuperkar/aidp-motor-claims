@@ -1,0 +1,5 @@
+catalog: jc_motor_claims
+source_dir: "oci://BUCKET@NAMESPACE/motor-claims/v1/fixture"
+external_catalog: aidp_external_catalog
+external_schema: gold
+table_prefix: MC_JC01_

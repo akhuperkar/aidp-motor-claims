@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this project when adapting its code, data or examples."
+type: software
+title: "Motor claims triage with Oracle AI Data Platform"
+authors:
+  - family-names: Khuperkar
+    given-names: Abhijit
+version: 1.0.0
+date-released: 2026-12-20
+license: MIT
+repository-code: "https://github.com/akhuperkar/aidp-motor-claims"
+abstract: "A reproducible synthetic motor claims example using Spark, Oracle Analytics, a reviewed ontology, Deep Insights and human-reviewed agent workflows."
+keywords:
+  - motor claims
+  - Oracle AI Data Platform
+  - Apache Spark
+  - ontology
+  - agent workflows

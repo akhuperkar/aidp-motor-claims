@@ -1,0 +1,7 @@
+* text=auto
+/data/synthetic/** -text
+*.png binary
+*.jpg binary
+*.gif binary
+*.pptx binary
+*.pdf binary

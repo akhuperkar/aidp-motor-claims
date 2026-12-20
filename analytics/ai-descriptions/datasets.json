@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Juniper Coast Action Register",
+    "description": "One row per eligible synthetic motor claim in a UTC snapshot. Use for triage, pending repair estimates, contacts, deadline and evidence. Count distinct claim IDs. This queue is a subset of open claims. For the full backlog use Portfolio KPIs. Human review only.",
+    "columns": {
+      "FIXTURE_ID": "Identifier of a single synthetic data release. Compare only rows with the same release and UTC snapshot. Do not aggregate across releases.",
+      "AS_OF": "UTC time at which open status, risk and contacts are measured. Use one snapshot per answer. The date is not the claim intake date.",
+      "QUEUE_RANK": "Global order for handler review, starting with one for the first candidate. Sort ascending and keep rank on filtering. Never sum ranks.",
+      "PRIORITY": "Priority code on one review candidate. Use the published queue rank for ordering. Do not add or average codes.",
+      "CLAIM_ID": "Synthetic case identifier such as CLM-1042. One row per eligible case per snapshot. Count distinct claim IDs for candidate counts.",
+      "BRANCH": "Operating branch responsible for the claim, such as Pune or Mumbai. For a branch rate use that branch's own denominator.",
+      "PRODUCT": "Insurance product on the synthetic case. It describes the cover category, not a coverage decision.",
+      "DUE_AT": "UTC target timestamp for handling this case. Compare with the publication snapshot rather than today.",
+      "RISK_BAND": "Published category for the review candidate. At risk remains within target, Overdue has missed it, Standard and Pending score are separate.",
+      "SCORE": "Case-level triage score for prioritising human review only. Missing values are unscored. Never add scores or infer a definitive outcome.",
+      "CONTACTS_AS_OF": "Count of accepted contacts on this case at the snapshot. Two or more qualifies the case for repeat contact.",
+      "REPAIR_ESTIMATE_PENDING_AS_OF": "Binary indicator. One means a repair estimate is pending, zero means it is not pending. Filter this and risk band together to count at-risk candidates awaiting estimates.",
+      "LATEST_ESTIMATE_EVENT_ID": "Identifier of the most recent available estimate evidence for this case. Use as a reference for handler review.",
+      "SUGGESTED_ACTION": "Suggested internal next step for a handler to review. No action is executed or approved by this dataset.",
+      "APPROVAL_STATE": "Workflow status for human review. REVIEW_REQUIRED indicates a pending review, not approval or settlement."
+    }
+  },
+  {
+    "name": "Juniper Coast Branch Operations",
+    "description": "One row per operating branch and synthetic motor claims snapshot. Compare open workload and service pressure. Branch at-risk share is at-risk divided by open within a branch. Portfolio contribution divides branch at-risk by all branches’ at-risk claims at the same snapshot. Do not duplicate totals by joining the register.",
+    "columns": {
+      "FIXTURE_ID": "Identifier of a single synthetic data release. Compare only rows with the same release and UTC snapshot. Do not aggregate across releases.",
+      "AS_OF": "UTC time at which open status, risk and contacts are measured. Use one snapshot per answer. The date is not the claim intake date.",
+      "BRANCH": "Operating branch responsible for the claim, such as Pune or Mumbai. For a branch rate use that branch's own denominator.",
+      "TOTAL_CLAIMS": "Number of claims received, including closed and open claims. Sum only across disjoint groups within one snapshot.",
+      "OPEN_CLAIMS": "All claims still open at the snapshot. Denominator for backlog shares. Includes overdue, at-risk and other open cases.",
+      "OVERDUE_CLAIMS": "Open claims already beyond the turnaround target. These exclude at-risk claims still within target.",
+      "AT_RISK_CLAIMS": "Open claims flagged at risk before their turnaround deadline. Excludes overdue. Divide by open claims in the same scope for the at-risk share.",
+      "OPEN_REPEAT_CONTACT_CLAIMS": "Open claims with at least two accepted contacts at the snapshot. Count claims, not contact events. Can overlap pending estimates.",
+      "OPEN_PENDING_ESTIMATE_CLAIMS": "Open claims awaiting a repair estimate, across all risk bands. May overlap repeat contacts. Use the register for claim-level intersections.",
+      "MATURED_CLAIMS": "Claims whose target deadline has elapsed by the snapshot. Denominator for the observed breach rate, including claims already closed.",
+      "OBSERVED_BREACHES": "Number of matured claims that missed the target. Divide summed observed breaches by summed matured claims within the same scope.",
+      "OBSERVED_BREACH_RATE": "Fraction from zero to one for one published row. For grouped results use sum of observed breaches divided by sum of matured claims. Return blank for zero matured. Never sum or average row rates."
+    }
+  },
+  {
+    "name": "Juniper Coast Portfolio KPIs",
+    "description": "One row per synthetic motor claims portfolio snapshot. Use for totals received, open, overdue, at risk and service outcomes. At-risk and overdue counts are mutually exclusive. Repeat contacts and pending estimates overlap risk bands. Use a single release and UTC snapshot.",
+    "columns": {
+      "FIXTURE_ID": "Identifier of a single synthetic data release. Compare only rows with the same release and UTC snapshot. Do not aggregate across releases.",
+      "AS_OF": "UTC time at which open status, risk and contacts are measured. Use one snapshot per answer. The date is not the claim intake date.",
+      "TOTAL_CLAIMS": "Number of claims received, including closed and open claims. Sum only across disjoint groups within one snapshot.",
+      "OPEN_CLAIMS": "All claims still open at the snapshot. Denominator for backlog shares. Includes overdue, at-risk and other open cases.",
+      "OVERDUE_CLAIMS": "Open claims already beyond the turnaround target. These exclude at-risk claims still within target.",
+      "AT_RISK_CLAIMS": "Open claims flagged at risk before their turnaround deadline. Excludes overdue. Divide by open claims in the same scope for the at-risk share.",
+      "OPEN_REPEAT_CONTACT_CLAIMS": "Open claims with at least two accepted contacts at the snapshot. Count claims, not contact events. Can overlap pending estimates.",
+      "OPEN_PENDING_ESTIMATE_CLAIMS": "Open claims awaiting a repair estimate, across all risk bands. May overlap repeat contacts. Use the register for claim-level intersections.",
+      "MATURED_CLAIMS": "Claims whose target deadline has elapsed by the snapshot. Denominator for the observed breach rate, including claims already closed.",
+      "OBSERVED_BREACHES": "Number of matured claims that missed the target. Divide summed observed breaches by summed matured claims within the same scope.",
+      "OBSERVED_BREACH_RATE": "Fraction from zero to one for one published row. For grouped results use sum of observed breaches divided by sum of matured claims. Return blank for zero matured. Never sum or average row rates."
+    }
+  },
+  {
+    "name": "Juniper Coast Weekly Intake",
+    "description": "One row per intake-week Monday and operating branch for each synthetic motor claims snapshot. Sum counts within the same snapshot and calculate breach rate as summed breaches divided by summed matured claims. Intake cohorts do not show historical backlog levels. The final intake week is partial.",
+    "columns": {
+      "FIXTURE_ID": "Identifier of a single synthetic data release. Compare only rows with the same release and UTC snapshot. Do not aggregate across releases.",
+      "AS_OF": "UTC time at which open status, risk and contacts are measured. Use one snapshot per answer. The date is not the claim intake date.",
+      "INTAKE_WEEK": "Monday starting the week of claim receipt. Status refers to the fixed snapshot. Groups are intake cohorts, not historical balances. The 30 November 2026 week is partial.",
+      "BRANCH": "Operating branch responsible for the claim, such as Pune or Mumbai. For a branch rate use that branch's own denominator.",
+      "TOTAL_CLAIMS": "Number of claims received, including closed and open claims. Sum only across disjoint groups within one snapshot.",
+      "OPEN_CLAIMS": "All claims still open at the snapshot. Denominator for backlog shares. Includes overdue, at-risk and other open cases.",
+      "OVERDUE_CLAIMS": "Open claims already beyond the turnaround target. These exclude at-risk claims still within target.",
+      "AT_RISK_CLAIMS": "Open claims flagged at risk before their turnaround deadline. Excludes overdue. Divide by open claims in the same scope for the at-risk share.",
+      "OPEN_REPEAT_CONTACT_CLAIMS": "Open claims with at least two accepted contacts at the snapshot. Count claims, not contact events. Can overlap pending estimates.",
+      "OPEN_PENDING_ESTIMATE_CLAIMS": "Open claims awaiting a repair estimate, across all risk bands. May overlap repeat contacts. Use the register for claim-level intersections.",
+      "MATURED_CLAIMS": "Claims whose target deadline has elapsed by the snapshot. Denominator for the observed breach rate, including claims already closed.",
+      "OBSERVED_BREACHES": "Number of matured claims that missed the target. Divide summed observed breaches by summed matured claims within the same scope.",
+      "OBSERVED_BREACH_RATE": "Fraction from zero to one for one published row. For grouped results use sum of observed breaches divided by sum of matured claims. Return blank for zero matured. Never sum or average row rates."
+    }
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "Claims_Triage_Supervisor",
+  "description": "Coordinates the review, delegates evidence and policy questions and checks the pending proposal against the active conversation.",
+  "instructions": "instructions.md",
+  "skills": [
+    "jc_claims_triage"
+  ],
+  "delegates": [
+    "Claims_Evidence",
+    "Policy_Research"
+  ],
+  "test_prompt": "Triage CLM-1042."
+}

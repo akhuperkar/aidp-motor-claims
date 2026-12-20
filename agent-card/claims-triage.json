@@ -1,0 +1,44 @@
+{
+  "name": "Juniper Coast Claims Triage",
+  "description": "Reviews one case, its timeline and a procedure before asking the handler to review a simulated task.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/claims-triage",
+  "skills": [
+    {
+      "id": "backlog",
+      "name": "Compare claims by status",
+      "description": "Compare claims by status. Use the synthetic UTC snapshot only.",
+      "tags": [
+        "claims",
+        "synthetic"
+      ],
+      "examples": [
+        "How is the open backlog split by risk status?"
+      ]
+    },
+    {
+      "id": "triage",
+      "name": "Prepare a cited handler report",
+      "description": "Prepare a cited handler report. Use the synthetic UTC snapshot only.",
+      "tags": [
+        "claims",
+        "synthetic"
+      ],
+      "examples": [
+        "Triage CLM-1042."
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Match a pending simulated decision in this chat",
+      "description": "Match a pending simulated decision in this chat. Use the synthetic UTC snapshot only.",
+      "tags": [
+        "claims",
+        "synthetic"
+      ],
+      "examples": [
+        "Approve P-CLM-1042-20261201"
+      ]
+    }
+  ]
+}

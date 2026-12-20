@@ -1,0 +1,44 @@
+{
+  "name": "Juniper Coast Motor Claims Insights",
+  "description": "Investigates open claims across branches and estimates using the reviewed Gold ontology.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/deep-insights",
+  "skills": [
+    {
+      "id": "risk",
+      "name": "Compare branch exposure with explicit denominators",
+      "description": "Compare branch exposure with explicit denominators. Use the synthetic UTC snapshot only.",
+      "tags": [
+        "claims",
+        "synthetic"
+      ],
+      "examples": [
+        "Which branch has the highest share of open claims at risk?"
+      ]
+    },
+    {
+      "id": "estimate",
+      "name": "Find pending repair estimates in the at-risk group",
+      "description": "Find pending repair estimates in the at-risk group. Use the synthetic UTC snapshot only.",
+      "tags": [
+        "claims",
+        "synthetic"
+      ],
+      "examples": [
+        "Of Pune’s at-risk claims, how many need estimates?"
+      ]
+    },
+    {
+      "id": "case",
+      "name": "Inspect recorded case evidence",
+      "description": "Inspect recorded case evidence. Use the synthetic UTC snapshot only.",
+      "tags": [
+        "claims",
+        "synthetic"
+      ],
+      "examples": [
+        "What is pending on CLM-1042?"
+      ]
+    }
+  ]
+}

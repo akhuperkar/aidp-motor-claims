@@ -1,0 +1,27 @@
+{
+  "name": "Backlog_Chart",
+  "type": "Custom code",
+  "description": "Render mutually exclusive statuses from one verified SQL row.",
+  "definition": "agents/tools/backlog-chart/tool_implementation.py",
+  "test_defaults": {
+    "fixture_id": "0bc607fc85e848f84a42",
+    "as_of_date": "2026-12-01",
+    "open_claims": 61,
+    "overdue_claims": 17,
+    "at_risk_claims": 12
+  },
+  "expected": "One OAChart with bars for 17, 12 and 32. No total bar.",
+  "parameters": {
+    "fixture_id": "string",
+    "as_of_date": "string",
+    "open_claims": "number",
+    "overdue_claims": "number",
+    "at_risk_claims": "number"
+  },
+  "configuration": {
+    "input_from": "Portfolio_Snapshot",
+    "manifest": "agents/tools/backlog-chart/tool_config.json",
+    "archive": "build/Backlog_Chart.zip",
+    "output": "text and OAChart"
+  }
+}

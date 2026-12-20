@@ -1,0 +1,104 @@
+[
+  {
+    "scene": "open",
+    "title": "A claim that cannot wait",
+    "start": 0.0,
+    "end": 15.0
+  },
+  {
+    "scene": "app",
+    "title": "The handler\u2019s worklist",
+    "start": 15.0,
+    "end": 45.0
+  },
+  {
+    "scene": "workflow",
+    "title": "One workflow from intake to action",
+    "start": 45.0,
+    "end": 66.0
+  },
+  {
+    "scene": "bronze",
+    "title": "Preserve the source evidence",
+    "start": 66.0,
+    "end": 88.0
+  },
+  {
+    "scene": "silver",
+    "title": "Build one reliable timeline",
+    "start": 88.0,
+    "end": 110.0
+  },
+  {
+    "scene": "gold",
+    "title": "Turn records into business measures",
+    "start": 110.0,
+    "end": 136.0
+  },
+  {
+    "scene": "serving",
+    "title": "Give the agent the evidence it needs",
+    "start": 136.0,
+    "end": 154.0
+  },
+  {
+    "scene": "publish",
+    "title": "Publish and check the four tables",
+    "start": 154.0,
+    "end": 174.0
+  },
+  {
+    "scene": "dashboard",
+    "title": "Find the pressure point",
+    "start": 174.0,
+    "end": 224.0
+  },
+  {
+    "scene": "ontology",
+    "title": "Give the data a common meaning",
+    "start": 224.0,
+    "end": 282.0
+  },
+  {
+    "scene": "graph",
+    "title": "Follow the relationships to a claim",
+    "start": 282.0,
+    "end": 325.0
+  },
+  {
+    "scene": "insights",
+    "title": "Deep Insights in Agent Hub",
+    "start": 325.0,
+    "end": 383.0
+  },
+  {
+    "scene": "builder",
+    "title": "How the triage team works",
+    "start": 383.0,
+    "end": 442.0
+  },
+  {
+    "scene": "chat",
+    "title": "From a question to a review",
+    "start": 442.0,
+    "end": 466.0
+  },
+  {
+    "scene": "report",
+    "title": "The handler\u2019s report",
+    "start": 466.0,
+    "end": 514.0
+  },
+  {
+    "scene": "approval",
+    "title": "A human decision",
+    "start": 514.0,
+    "end": 532.0
+  },
+  {
+    "scene": "close",
+    "title": "A repeatable approach",
+    "start": 532.0,
+    "end": 551.0
+  }
+]

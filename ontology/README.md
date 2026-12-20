@@ -1,0 +1,1 @@
+Start with the [enrichment guide](enrichment-guide.md), then review [entities](entities.md) and [joins](relationships.md). The [HTML source](explorer-template.html) is a notebook template with a data marker. Run notebook 07 to supply the verified rows.

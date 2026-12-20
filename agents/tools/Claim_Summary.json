@@ -1,0 +1,18 @@
+{
+  "name": "Claim_Summary",
+  "type": "SQL",
+  "description": "Find one case in the active snapshot.",
+  "definition": "sql/claim_evidence.sql",
+  "test_defaults": {
+    "claim_key": 1042
+  },
+  "expected": "Pune, pending estimate, 3 early and 4 total contacts.",
+  "parameters": {
+    "claim_key": "positive integer"
+  },
+  "configuration": {
+    "catalog": "jc_motor_claims",
+    "access": "read only",
+    "reject": "Unready release or noninteger claim key"
+  }
+}

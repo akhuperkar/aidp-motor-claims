@@ -1,0 +1,12 @@
+DEMO-OPS-07 v1.0
+Juniper Coast General Insurance synthetic claims operations procedure
+Applies only to the bundled synthetic snapshot.
+
+Section 1. Review scope
+Use the seven elapsed UTC days from recorded Fast Track intake as the demo close target. An open claim at or beyond its due timestamp belongs in the overdue queue. An eligible open claim below the due timestamp is at risk when its 48-hour score meets the fixture threshold. The score is a prioritization signal for a human reviewer.
+
+Section 2.1. Pending repair estimate
+Use the latest Fast Track estimate event to report the recorded estimate status. When the estimate is recorded as pending, verify its status with the assigned handler and record the next check. Cite the source event ID. Use Genesys interactions as service context. An interaction after the 48-hour cutoff can inform the next check and stays outside the score inputs.
+
+Section 2.2. Verify current ownership
+Check the current claim owner and the outstanding milestone before setting a review. If the case evidence lacks an owner, note that the operator must verify ownership and give only the handler role. Every proposed internal task requires human approval. Include the claim ID, source evidence, owner role and next check. The review disposition applies to the demo task. The actual claim, assignment, communications, coverage and payment processes remain with the existing owners.

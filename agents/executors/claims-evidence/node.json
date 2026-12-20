@@ -1,0 +1,15 @@
+{
+  "name": "Claims_Evidence",
+  "description": "Retrieves one matching case or a portfolio snapshot. Separates early evidence from later contacts and supplies a chart for comparisons.",
+  "instructions": "instructions.md",
+  "skills": [
+    "jc_open_backlog"
+  ],
+  "tools": [
+    "Claim_Summary",
+    "Claim_Timeline",
+    "Portfolio_Snapshot",
+    "Backlog_Chart"
+  ],
+  "test_prompt": "Find the pending estimate and both contact counts for CLM-1042."
+}

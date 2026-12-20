@@ -1,0 +1,18 @@
+{
+  "name": "Juniper_Coast_Claims_Triage",
+  "trigger": "Chat",
+  "root": "Claims_Triage_Supervisor",
+  "nodes": [
+    "agents/supervisor/node.json",
+    "agents/executors/claims-evidence/node.json",
+    "agents/executors/policy-research/node.json"
+  ],
+  "tools": [
+    "agents/tools/Claim_Summary.json",
+    "agents/tools/Claim_Timeline.json",
+    "agents/tools/Portfolio_Snapshot.json",
+    "agents/tools/Policy_Lookup.json",
+    "agents/tools/Backlog_Chart.json"
+  ],
+  "writeback": false
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Portfolio_Snapshot",
+  "type": "SQL",
+  "description": "Check for one ready release before comparing status counts.",
+  "definition": "sql/open_backlog.sql",
+  "test_defaults": {},
+  "expected": "One row, 61 open, 17 overdue and 12 at risk.",
+  "parameters": {},
+  "configuration": {
+    "catalog": "jc_motor_claims",
+    "access": "read only",
+    "reject": "Unready release or noninteger claim key"
+  }
+}

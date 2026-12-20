@@ -1,0 +1,34 @@
+{
+  "name": "jc_motor_claims_v1",
+  "schedule": null,
+  "tasks": [
+    {
+      "notebook": "01_bronze.ipynb",
+      "depends_on": []
+    },
+    {
+      "notebook": "02_silver_timeline.ipynb",
+      "depends_on": [
+        "01_bronze.ipynb"
+      ]
+    },
+    {
+      "notebook": "03_gold_executive.ipynb",
+      "depends_on": [
+        "02_silver_timeline.ipynb"
+      ]
+    },
+    {
+      "notebook": "04_agent_serving.ipynb",
+      "depends_on": [
+        "03_gold_executive.ipynb"
+      ]
+    },
+    {
+      "notebook": "05_publish_lakehouse.ipynb",
+      "depends_on": [
+        "03_gold_executive.ipynb"
+      ]
+    }
+  ]
+}

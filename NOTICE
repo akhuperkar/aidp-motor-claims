@@ -1,0 +1,10 @@
+Motor claims triage with Oracle AI Data Platform
+Copyright (c) 2026 Abhijit Khuperkar
+
+This independent demonstration uses the fictional Juniper Coast General Insurance and synthetic data. All service targets and procedures are examples. The author does not claim endorsement by any vendor.
+
+Original source code, examples and written material are provided under the accompanying MIT License. Product names, marks, third-party software and product interfaces remain subject to their respective owners' rights. No trademark licence is granted. Oracle and Java are trademarks of Oracle and/or its affiliates. Apache Spark is a trademark of the Apache Software Foundation. Genesys is used as an illustrative source label.
+
+Product screenshots, GIFs and videos illustrate a reference configuration. The narrated recordings use the Brian Neural synthetic voice. Third-party marks and product UI are shown for identification. No voice model or vendor binaries are distributed. Dependencies and linked projects retain their respective licenses.
+
+The fixture, reviewed data model, implementation notes, recorded demonstrations and synthetic review procedure supplied the examples. See CITATION.cff for project attribution.

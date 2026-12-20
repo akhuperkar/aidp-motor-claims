@@ -1,0 +1,184 @@
+{
+  "ontology": "Motor Claims Ontology v1",
+  "reviewed": "2026-12-17",
+  "provenance": "Workbench \u00b7 Enriched Data and Joins. Reviewed relationship definitions. Portfolio and claim details come from the four published Lakehouse tables.",
+  "entities": {
+    "kpis": {
+      "name": "Portfolio",
+      "table": "GOLD.MC_JC01_KPIS",
+      "keys": [
+        "FIXTURE_ID",
+        "AS_OF"
+      ],
+      "fields": [
+        "FIXTURE_ID",
+        "AS_OF",
+        "TOTAL_CLAIMS",
+        "OPEN_CLAIMS",
+        "OVERDUE_CLAIMS",
+        "AT_RISK_CLAIMS",
+        "OPEN_REPEAT_CONTACT_CLAIMS",
+        "OPEN_PENDING_ESTIMATE_CLAIMS",
+        "MATURED_CLAIMS",
+        "OBSERVED_BREACHES",
+        "OBSERVED_BREACH_RATE"
+      ],
+      "description": "All motor claims in the release. Use the open count as the denominator for the whole portfolio."
+    },
+    "branch": {
+      "name": "Branch",
+      "table": "GOLD.MC_JC01_BRANCH",
+      "keys": [
+        "FIXTURE_ID",
+        "AS_OF",
+        "BRANCH"
+      ],
+      "fields": [
+        "FIXTURE_ID",
+        "AS_OF",
+        "BRANCH",
+        "TOTAL_CLAIMS",
+        "OPEN_CLAIMS",
+        "OVERDUE_CLAIMS",
+        "AT_RISK_CLAIMS",
+        "OPEN_REPEAT_CONTACT_CLAIMS",
+        "OPEN_PENDING_ESTIMATE_CLAIMS",
+        "MATURED_CLAIMS",
+        "OBSERVED_BREACHES",
+        "OBSERVED_BREACH_RATE"
+      ],
+      "description": "One branch at the reporting date. Divide its at-risk count by its own open claims."
+    },
+    "intake_week": {
+      "name": "Weekly intake",
+      "table": "GOLD.MC_JC01_INTAKE_WEEK",
+      "keys": [
+        "FIXTURE_ID",
+        "AS_OF",
+        "BRANCH",
+        "INTAKE_WEEK"
+      ],
+      "fields": [
+        "FIXTURE_ID",
+        "AS_OF",
+        "BRANCH",
+        "INTAKE_WEEK",
+        "TOTAL_CLAIMS",
+        "OPEN_CLAIMS",
+        "OVERDUE_CLAIMS",
+        "AT_RISK_CLAIMS",
+        "OPEN_REPEAT_CONTACT_CLAIMS",
+        "OPEN_PENDING_ESTIMATE_CLAIMS",
+        "MATURED_CLAIMS",
+        "OBSERVED_BREACHES",
+        "OBSERVED_BREACH_RATE"
+      ],
+      "description": "Claims grouped by branch and intake Monday. The week of 30 November is partial."
+    },
+    "action_register": {
+      "name": "Action register",
+      "table": "GOLD.MC_JC01_ACTION_REGISTER",
+      "keys": [
+        "FIXTURE_ID",
+        "AS_OF",
+        "CLAIM_ID"
+      ],
+      "fields": [
+        "FIXTURE_ID",
+        "AS_OF",
+        "CLAIM_ID",
+        "QUEUE_RANK",
+        "PRIORITY",
+        "BRANCH",
+        "PRODUCT",
+        "DUE_AT",
+        "RISK_BAND",
+        "SCORE",
+        "CONTACTS_AS_OF",
+        "REPAIR_ESTIMATE_PENDING_AS_OF",
+        "LATEST_ESTIMATE_EVENT_ID",
+        "SUGGESTED_ACTION",
+        "APPROVAL_STATE"
+      ],
+      "description": "One row per eligible claim. The review queue excludes some open claims. Use the branch table for full branch totals."
+    }
+  },
+  "edges": [
+    {
+      "source": "kpis",
+      "target": "branch",
+      "keys": [
+        "FIXTURE_ID",
+        "AS_OF"
+      ],
+      "relationship": "OneToMany",
+      "confidence": 0.99,
+      "description": "One snapshot covers many branches. Add the branch counts once and reconcile them to the portfolio."
+    },
+    {
+      "source": "kpis",
+      "target": "intake_week",
+      "keys": [
+        "FIXTURE_ID",
+        "AS_OF"
+      ],
+      "relationship": "OneToMany",
+      "confidence": 0.99,
+      "description": "One snapshot covers many intake weeks and branches. Aggregate cohort counts before comparing them with the portfolio."
+    },
+    {
+      "source": "kpis",
+      "target": "action_register",
+      "keys": [
+        "FIXTURE_ID",
+        "AS_OF"
+      ],
+      "relationship": "OneToMany",
+      "confidence": 0.99,
+      "description": "The register includes eligible claims only. Joining it to the portfolio repeats portfolio counts."
+    },
+    {
+      "source": "branch",
+      "target": "intake_week",
+      "keys": [
+        "FIXTURE_ID",
+        "AS_OF",
+        "BRANCH"
+      ],
+      "relationship": "OneToMany",
+      "confidence": 0.99,
+      "description": "A branch has several weekly intake cohorts. Aggregate the cohorts before comparing them with branch totals."
+    },
+    {
+      "source": "branch",
+      "target": "action_register",
+      "keys": [
+        "FIXTURE_ID",
+        "AS_OF",
+        "BRANCH"
+      ],
+      "relationship": "OneToMany",
+      "confidence": 0.99,
+      "description": "The branch supplies the open denominator. Each eligible claim carries evidence. Never sum repeated branch counts after a case join."
+    }
+  ],
+  "glossary": {
+    "Juniper Coast motor claims snapshot": "Fully synthetic motor claims as of 1 December 2026 at 00:00 UTC. Use the same FIXTURE_ID and AS_OF for every source in an analysis.",
+    "Portfolio backlog": "MC_JC01_KPIS is one row per fixture and snapshot. Use OPEN_CLAIMS, OVERDUE_CLAIMS and AT_RISK_CLAIMS for the portfolio totals.",
+    "Branch backlog": "MC_JC01_BRANCH is one row per FIXTURE_ID, AS_OF and BRANCH. OPEN_CLAIMS is the denominator for that branch's at-risk share.",
+    "Weekly intake": "MC_JC01_INTAKE_WEEK is one row per FIXTURE_ID, AS_OF, intake-week Monday and BRANCH. Its counts refer to claims grouped by intake week. The week beginning 30 November 2026 is partial in this snapshot.",
+    "Claim action register": "MC_JC01_ACTION_REGISTER is one row per eligible CLAIM_ID, FIXTURE_ID and AS_OF. It contains review candidates. The portfolio and branch marts count the full backlog.",
+    "Open claim": "Claim with status OPEN at the snapshot. Use the published OPEN_CLAIMS count for the full scope.",
+    "At-risk open claim": "Open claim with the published risk band At risk that is still within its turnaround window. Use AT_RISK_CLAIMS. This category excludes overdue claims.",
+    "Overdue open claim": "Open claim with the published risk band Overdue. Count it in OVERDUE_CLAIMS and exclude it from AT_RISK_CLAIMS.",
+    "Other open claims": "OPEN_CLAIMS minus OVERDUE_CLAIMS minus AT_RISK_CLAIMS, using all three counts at the same grain and snapshot.",
+    "At-risk share of open claims": "AT_RISK_CLAIMS divided by OPEN_CLAIMS at the same grain. State the counts with the percentage. A zero denominator gives no applicable share.",
+    "Repeat contacts": "Two or more accepted contacts as of the snapshot. OPEN_REPEAT_CONTACT_CLAIMS is the subset of all open claims. In the action register use CONTACTS_AS_OF to count contacts for each listed claim.",
+    "Pending repair estimate": "Repair-estimate status at the snapshot. OPEN_PENDING_ESTIMATE_CLAIMS counts open claims with this flag. The claim action register has REPAIR_ESTIMATE_PENDING_AS_OF and the latest estimate event reference, when present.",
+    "48-hour scoring cutoff": "The offline risk score used facts available during the first 48 elapsed hours after each intake. Snapshot case evidence may include events that arrived later.",
+    "Branch to claim relationship": "A branch snapshot relates to many action-register claims on BRANCH together with FIXTURE_ID and AS_OF. Do not sum full backlog counts over a claim-level join.",
+    "Branch to intake-week relationship": "A branch snapshot relates to many intake-week rows on BRANCH together with FIXTURE_ID and AS_OF. Preserve the weekly intake grain when reporting a trend.",
+    "Evidence reference": "LATEST_ESTIMATE_EVENT_ID points to the estimate event available to the case reviewer. Retrieve the full timeline and procedure through the separate Claims Triage workflow.",
+    "Human review": "Action-register entries require a handler's review. An analytics result does not change a claim, give policy advice, or approve a follow-up."
+  }
+}

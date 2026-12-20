@@ -1,0 +1,517 @@
+{
+  "snapshot": "2026-12-01T00:00:00Z",
+  "fixture": "0bc607fc85e848f84a42",
+  "tags": {
+    "map": "view!7",
+    "branchBrief": "view!17",
+    "ranking": "view!20",
+    "heat": "view!21",
+    "scatter": "view!26",
+    "trend": "view!31",
+    "queue": "view!35",
+    "detail": "view!36"
+  },
+  "canvases": [
+    {
+      "canvas": "canvas!1",
+      "caption": "01 · Executive snapshot · DV",
+      "kind": "Native DV",
+      "elements": [
+        {
+          "viewName": "view!1",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            0,
+            0,
+            1360,
+            90
+          ]
+        },
+        {
+          "viewName": "view!2",
+          "type": "ngperformancetile",
+          "title": "",
+          "rect": [
+            0,
+            105,
+            262,
+            140
+          ],
+          "dimensions": [],
+          "measures": [
+            "pTOTAL_CLAIMS"
+          ]
+        },
+        {
+          "viewName": "view!3",
+          "type": "ngperformancetile",
+          "title": "",
+          "rect": [
+            274,
+            105,
+            262,
+            140
+          ],
+          "dimensions": [],
+          "measures": [
+            "pOPEN_CLAIMS"
+          ]
+        },
+        {
+          "viewName": "view!4",
+          "type": "ngperformancetile",
+          "title": "",
+          "rect": [
+            548,
+            105,
+            262,
+            140
+          ],
+          "dimensions": [],
+          "measures": [
+            "pOVERDUE_CLAIMS"
+          ]
+        },
+        {
+          "viewName": "view!5",
+          "type": "ngperformancetile",
+          "title": "",
+          "rect": [
+            822,
+            105,
+            262,
+            140
+          ],
+          "dimensions": [],
+          "measures": [
+            "pAT_RISK_CLAIMS"
+          ]
+        },
+        {
+          "viewName": "view!6",
+          "type": "ngperformancetile",
+          "title": "",
+          "rect": [
+            1096,
+            105,
+            262,
+            140
+          ],
+          "dimensions": [],
+          "measures": [
+            "pOPEN_REPEAT_CONTACT_CLAIMS"
+          ]
+        },
+        {
+          "viewName": "view!7",
+          "type": "chart.treemap",
+          "title": "Open claims by branch",
+          "rect": [
+            0,
+            260,
+            810,
+            470
+          ],
+          "dimensions": [
+            "bBRANCH"
+          ],
+          "measures": [
+            "bOPEN_CLAIMS"
+          ]
+        },
+        {
+          "viewName": "view!8",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            826,
+            260,
+            534,
+            305
+          ]
+        },
+        {
+          "viewName": "view!9",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            826,
+            578,
+            534,
+            152
+          ]
+        }
+      ]
+    },
+    {
+      "canvas": "canvas!3",
+      "caption": "02 · Executive brief · DV",
+      "kind": "Native DV",
+      "elements": [
+        {
+          "viewName": "view!11",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            0,
+            0,
+            1360,
+            90
+          ]
+        },
+        {
+          "viewName": "view!12",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            0,
+            108,
+            635,
+            268
+          ]
+        },
+        {
+          "viewName": "view!13",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            650,
+            108,
+            710,
+            268
+          ]
+        },
+        {
+          "viewName": "view!14",
+          "type": "ngperformancetile",
+          "title": "",
+          "rect": [
+            0,
+            391,
+            444,
+            160
+          ],
+          "dimensions": [],
+          "measures": [
+            "bOPEN_CLAIMS"
+          ]
+        },
+        {
+          "viewName": "view!15",
+          "type": "ngperformancetile",
+          "title": "",
+          "rect": [
+            457,
+            391,
+            445,
+            160
+          ],
+          "dimensions": [],
+          "measures": [
+            "bAT_RISK_CLAIMS"
+          ]
+        },
+        {
+          "viewName": "view!16",
+          "type": "ngperformancetile",
+          "title": "",
+          "rect": [
+            915,
+            391,
+            445,
+            160
+          ],
+          "dimensions": [],
+          "measures": [
+            "bRisk"
+          ]
+        },
+        {
+          "viewName": "view!17",
+          "type": "table",
+          "title": "Selected branch · service indicators",
+          "rect": [
+            0,
+            565,
+            1360,
+            191
+          ],
+          "dimensions": [
+            "bBRANCH",
+            "bOVERDUE_CLAIMS",
+            "bOPEN_REPEAT_CONTACT_CLAIMS",
+            "bOPEN_PENDING_ESTIMATE_CLAIMS"
+          ],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "canvas": "canvas!5",
+      "caption": "03 · Branch performance · DV",
+      "kind": "Native DV",
+      "elements": [
+        {
+          "viewName": "view!19",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            0,
+            0,
+            1360,
+            90
+          ]
+        },
+        {
+          "viewName": "view!20",
+          "type": "chart.horizontalbar",
+          "title": "At-risk share of open claims (%)",
+          "rect": [
+            0,
+            106,
+            650,
+            485
+          ],
+          "dimensions": [
+            "bBRANCH"
+          ],
+          "measures": [
+            "bRisk"
+          ]
+        },
+        {
+          "viewName": "view!21",
+          "type": "pivot",
+          "title": "Service pressure · share of open claims (%)",
+          "rect": [
+            664,
+            106,
+            696,
+            485
+          ],
+          "dimensions": [
+            "bBRANCH"
+          ],
+          "measures": [
+            "bOver",
+            "bRepeat",
+            "bPending"
+          ]
+        },
+        {
+          "viewName": "view!22",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            0,
+            607,
+            1360,
+            143
+          ]
+        }
+      ]
+    },
+    {
+      "canvas": "canvas!7",
+      "caption": "04 · Portfolio backlog · DV",
+      "kind": "Native DV",
+      "elements": [
+        {
+          "viewName": "view!24",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            0,
+            0,
+            1360,
+            90
+          ]
+        },
+        {
+          "viewName": "view!25",
+          "type": "chart.donut",
+          "title": "Open claims by status",
+          "rect": [
+            0,
+            105,
+            640,
+            460
+          ],
+          "dimensions": [],
+          "measures": [
+            "pOVERDUE_CLAIMS",
+            "pAT_RISK_CLAIMS",
+            "pOther"
+          ]
+        },
+        {
+          "viewName": "view!26",
+          "type": "chart.scatter",
+          "title": "Open claims and repeat-contact share (%)",
+          "rect": [
+            656,
+            105,
+            704,
+            460
+          ],
+          "dimensions": [
+            "bBRANCH"
+          ],
+          "measures": [
+            "bOPEN_CLAIMS",
+            "bRepeat"
+          ]
+        },
+        {
+          "viewName": "view!27",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            0,
+            582,
+            640,
+            169
+          ]
+        },
+        {
+          "viewName": "view!28",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            656,
+            582,
+            704,
+            169
+          ]
+        }
+      ]
+    },
+    {
+      "canvas": "canvas!9",
+      "caption": "05 · Intake & service · DV",
+      "kind": "Native DV",
+      "elements": [
+        {
+          "viewName": "view!30",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            0,
+            0,
+            1360,
+            90
+          ]
+        },
+        {
+          "viewName": "view!31",
+          "type": "chart.combo",
+          "title": "Claims received and target breaches by intake week",
+          "rect": [
+            0,
+            106,
+            1360,
+            459
+          ],
+          "dimensions": [
+            "wINTAKE_WEEK"
+          ],
+          "measures": [
+            "wTOTAL_CLAIMS",
+            "wRate"
+          ]
+        },
+        {
+          "viewName": "view!32",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            0,
+            581,
+            1360,
+            169
+          ]
+        }
+      ]
+    },
+    {
+      "canvas": "canvas!11",
+      "caption": "06 · Action register · DV",
+      "kind": "Native DV",
+      "elements": [
+        {
+          "viewName": "view!34",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            0,
+            0,
+            1360,
+            90
+          ]
+        },
+        {
+          "viewName": "view!35",
+          "type": "table",
+          "title": "Ranked review candidates",
+          "rect": [
+            0,
+            101,
+            837,
+            538
+          ],
+          "dimensions": [
+            "aQUEUE_RANK",
+            "aCLAIM_ID",
+            "aBRANCH",
+            "aRISK_BAND",
+            "aDUE_AT",
+            "aCONTACTS_AS_OF",
+            "aPending"
+          ],
+          "measures": []
+        },
+        {
+          "viewName": "view!36",
+          "type": "table",
+          "title": "Handler review · claim evidence",
+          "rect": [
+            852,
+            101,
+            508,
+            338
+          ],
+          "dimensions": [
+            "aCLAIM_ID",
+            "aLATEST_ESTIMATE_EVENT_ID",
+            "aSUGGESTED_ACTION",
+            "aAPPROVAL_STATE"
+          ],
+          "measures": []
+        },
+        {
+          "viewName": "view!37",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            852,
+            454,
+            508,
+            185
+          ]
+        },
+        {
+          "viewName": "view!38",
+          "type": "textbox",
+          "title": "",
+          "rect": [
+            0,
+            654,
+            1360,
+            100
+          ]
+        }
+      ]
+    }
+  ]
+}

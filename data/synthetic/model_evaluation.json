@@ -1,0 +1,53 @@
+{
+  "algorithm": "Logistic regression",
+  "trainCount": 373,
+  "testCount": 154,
+  "testBreachCount": 36,
+  "testPeriod": "01 Nov to 23 Nov 2026 UTC",
+  "capacity": 0.25,
+  "selectedCount": 39,
+  "precision": 0.4358974358974359,
+  "baselinePrecision": 0.1794871794871795,
+  "recall": 0.4722222222222222,
+  "baselineRecall": 0.19444444444444445,
+  "scoreThreshold": 0.2475484794752806,
+  "features": [
+    "Repair estimate pending at 48h",
+    "Contacts in the first 48h",
+    "Status requests in the first 48h"
+  ],
+  "trainBreachCount": 76,
+  "testFirstIntimatedAt": "2026-11-01T10:45:00Z",
+  "testLastIntimatedAt": "2026-11-23T17:15:00Z",
+  "holdoutStartUtc": "2026-11-01T00:00:00Z",
+  "trainingCapacityCount": 94,
+  "maturityGapExcluded": 53,
+  "modelTruePositives": 17,
+  "baselineTruePositives": 7,
+  "featureColumns": [
+    "repair_estimate_pending_48h",
+    "contacts_48h",
+    "status_chasers_48h"
+  ],
+  "fit": {
+    "intercept": -1.7297217188560257,
+    "standardizedCoefficients": [
+      0.23411029495702346,
+      0.4521233496411385,
+      0.8507810413941126
+    ],
+    "trainingMeans": [
+      0.4128686327077748,
+      1.584450402144772,
+      0.8176943699731903
+    ],
+    "trainingScales": [
+      0.49234959615479257,
+      1.158474790417707,
+      0.8780969203319489
+    ],
+    "gradientSteps": 600,
+    "stepSize": 0.17,
+    "l2Penalty": 0.01
+  }
+}

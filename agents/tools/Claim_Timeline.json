@@ -1,0 +1,18 @@
+{
+  "name": "Claim_Timeline",
+  "type": "SQL",
+  "description": "List up to twenty events and total count for the same claim.",
+  "definition": "sql/claim_timeline.sql",
+  "test_defaults": {
+    "claim_key": 1042
+  },
+  "expected": "Six events with GX-1042-04 after cutoff and FT-1042-02 as estimate evidence.",
+  "parameters": {
+    "claim_key": "positive integer"
+  },
+  "configuration": {
+    "catalog": "jc_motor_claims",
+    "access": "read only",
+    "reject": "Unready release or noninteger claim key"
+  }
+}

@@ -10,7 +10,7 @@
 
 **The garage estimate is missing. The customer has contacted the claims team four times. With 61 claims open, how can a handler spot this case before it becomes overdue?**
 
-**[Watch the full walkthrough on YouTube](https://youtu.be/yNqOMabnPNQ)** · [Build guide](docs/user-guide.md) · [Presentation](slides/motor-claims.pptx) · [Article](article/motor-claims.md) · [HTML preview](article/preview.html) · [Medium draft](article/medium-ready.md)
+**[Watch the full walkthrough on YouTube](https://youtu.be/yNqOMabnPNQ)** · [Build guide](docs/user-guide.md) · [Presentation](slides/motor-claims.pptx)
 
 Juniper Coast General Insurance is fictional. All 727 claims are synthetic. Follow **CLM-1042** from a branch worklist through Spark, Oracle Analytics, an enriched ontology and two agent experiences. A handler reviews the proposed follow-up. Every approval is simulated.
 

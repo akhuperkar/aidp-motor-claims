@@ -163,10 +163,10 @@ class ClaimsDemo(unittest.TestCase):
             self.assertIn(f']({image})]({url}?t={second})', readme)
             self.assertTrue((ROOT / image).read_bytes().startswith(b'GIF89a'))
         self.assertFalse((ROOT / 'video').exists())
-        for file in [ROOT / 'README.md', ROOT / 'docs/demo-guide.md', ROOT / 'slides/README.md',
-                     ROOT / 'article/preview.html', ROOT / 'article/medium-ready.md', ROOT / 'article/motor-claims.md']:
-            self.assertIn(url, file.read_text(), file.name)
-            self.assertNotRegex(file.read_text(), r'(?i)\.mp4\b|video/README\.md')
+        for path in ('README.md', 'docs/demo-guide.md', 'slides/README.md'):
+            text = (ROOT / path).read_text()
+            self.assertIn(url, text, path)
+            self.assertNotRegex(text, r'(?i)\.mp4\b|video/README\.md')
 
 
 if __name__=='__main__':

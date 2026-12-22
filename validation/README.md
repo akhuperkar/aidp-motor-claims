@@ -10,6 +10,6 @@ The optional smoke test uses Node.js, Playwright and Google Chrome. Install Play
 
 ## Workspace checks
 
-The videos record an isolated reference implementation. Recheck Delta execution, external publication, ontology discovery and deployment, OAC data binding, registry permissions, model behaviour and client rendering in each target workspace. Keep actual run IDs and tenant details private.
+The YouTube walkthrough shows an isolated reference implementation. Recheck Delta execution, external publication, ontology discovery and deployment, OAC data binding, registry permissions, model behaviour and client rendering in each target workspace. Keep actual run IDs and tenant details private.
 
 The source evaluation had four passing written-answer checks. The included DFL candidates have portable names and require fresh verification. A previous Workbench state conflict prevented confirmation of Golden Question publication. Do not report a published set until all four entries are visible after reload.

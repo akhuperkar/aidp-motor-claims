@@ -10,7 +10,7 @@
 
 **The garage estimate is missing. The customer has contacted the claims team four times. With 61 claims open, how can a handler spot this case before it becomes overdue?**
 
-[Watch the 2:43 highlights](https://github.com/akhuperkar/aidp-motor-claims/releases/download/v1.0.0/highlights.mp4) · [Full walkthrough](https://github.com/akhuperkar/aidp-motor-claims/releases/download/v1.0.0/walkthrough.mp4) · [Build guide](docs/user-guide.md) · [Presentation](slides/motor-claims.pptx) · [Article](article/motor-claims.md) · [HTML preview](article/preview.html) · [Medium draft](article/medium-ready.md)
+**[Watch the full walkthrough on YouTube](https://youtu.be/yNqOMabnPNQ)** · [Build guide](docs/user-guide.md) · [Presentation](slides/motor-claims.pptx) · [Article](article/motor-claims.md) · [HTML preview](article/preview.html) · [Medium draft](article/medium-ready.md)
 
 Juniper Coast General Insurance is fictional. All 727 claims are synthetic. Follow **CLM-1042** from a branch worklist through Spark, Oracle Analytics, an enriched ontology and two agent experiences. A handler reviews the proposed follow-up. Every approval is simulated.
 
@@ -40,7 +40,7 @@ At 00:00 UTC on 1 December 2026, 17 of the 61 open claims are overdue. Another 1
 | Which cases need an estimate check? | **5 of 6** at-risk Pune cases | Action register |
 | Why are there two contact counts? | **3** at scoring, **4** at review | Time-stamped evidence |
 
-![Deep Insights compares branches and explains the counts in Agent Hub](media/investigation.gif)
+[![Deep Insights compares branches and explains the counts in Agent Hub](media/investigation.gif)](https://youtu.be/yNqOMabnPNQ?t=326)
 
 ## How the demo works
 
@@ -48,7 +48,7 @@ At 00:00 UTC on 1 December 2026, 17 of the 61 open claims are overdue. Another 1
 
 The portfolio agent uses reviewed Gold relationships to compare branches. The triage workflow retrieves one claim’s event history and the supporting procedure. The two paths share a release identifier and a UTC cutoff.
 
-![Custom Spark notebook graph expanding a Pune claim to show repair evidence](media/evidence.gif)
+[![Custom Spark notebook graph expanding a Pune claim to show repair evidence](media/evidence.gif)](https://youtu.be/yNqOMabnPNQ?t=283)
 
 The interactive graph is custom HTML in [notebook 07](notebooks/07_ontology_explorer.ipynb). It combines reviewed relationships with live reads from the published tables. The graph makes it possible to trace a branch finding to one estimate event.
 
@@ -63,7 +63,7 @@ The interactive graph is custom HTML in [notebook 07](notebooks/07_ontology_expl
 | [Deep Insights](deep-insights/README.md) · [Evaluation rubric](deep-insights/evaluations/README.md) | Configure the six expert roles and test analytical answers |
 | [Agent Builder](agents/workflow/README.md) · [Skills](agents/skills) · [Tools](agents/tools) · [Guardrails](agents/guardrails/README.md) | Build and test the supervisor and two specialists |
 | [Agent cards](agent-card/README.md) · [Chat client](apps/agent-copilot/README.md) | Register agents and compare client behaviour |
-| [Presenter guide](docs/demo-guide.md) · [Demo prompts](docs/demo-prompts.md) · [Videos](video/README.md) · [Slides](slides) | Present the business story |
+| [Presenter guide](docs/demo-guide.md) · [Demo prompts](docs/demo-prompts.md) · [YouTube walkthrough](https://youtu.be/yNqOMabnPNQ) · [Slides](slides) | Present the business story |
 | [Validation](validation/README.md) · [Tests](tests) | Distinguish offline evidence from workspace checks |
 
 The release includes reproducible code and configuration examples. Some Workbench settings require manual entry. The OAC JSON is a layout reference. The four Golden Question candidates require workspace verification. No production workflow, credentials or live endpoints are included.

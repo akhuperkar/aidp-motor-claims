@@ -66,4 +66,4 @@ The test I would run with a real operations team is equally specific. Give two h
 
 ## Try it yourself
 
-[Reproduce the investigation](../docs/user-guide.md) or [watch the 2:43 walkthrough](https://github.com/akhuperkar/aidp-motor-claims/releases/download/v1.0.0/highlights.mp4). The [measurement notes](../docs/metrics-and-methodology.md), [reviewed model](../ontology/reviewed-model.json) and [sample procedure](../rag-corpus/DEMO-OPS-07.txt) contain the evidence behind this example.
+[Reproduce the investigation](../docs/user-guide.md) or [watch the walkthrough on YouTube](https://youtu.be/yNqOMabnPNQ). The [measurement notes](../docs/metrics-and-methodology.md), [reviewed model](../ontology/reviewed-model.json) and [sample procedure](../rag-corpus/DEMO-OPS-07.txt) contain the evidence behind this example.

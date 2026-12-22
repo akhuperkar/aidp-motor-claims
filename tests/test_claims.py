@@ -153,8 +153,20 @@ class ClaimsDemo(unittest.TestCase):
         with zipfile.ZipFile(ROOT/'slides/motor-claims.pptx') as z:
             self.assertIsNone(z.testzip())
             self.assertEqual(len([n for n in z.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml',n)]),10)
-        for name,n in [('walkthrough',156),('highlights',54)]:
-            self.assertEqual((ROOT/'video'/name/'captions.srt').read_text().count('-->'),n)
+
+    def test_08_walkthrough(self):
+        readme = (ROOT / 'README.md').read_text()
+        url = 'https://youtu.be/yNqOMabnPNQ'
+        self.assertIn(f']({url})', readme)
+        for name, second in [('investigation', 326), ('evidence', 283)]:
+            image = f'media/{name}.gif'
+            self.assertIn(f']({image})]({url}?t={second})', readme)
+            self.assertTrue((ROOT / image).read_bytes().startswith(b'GIF89a'))
+        self.assertFalse((ROOT / 'video').exists())
+        for file in [ROOT / 'README.md', ROOT / 'docs/demo-guide.md', ROOT / 'slides/README.md',
+                     ROOT / 'article/preview.html', ROOT / 'article/medium-ready.md', ROOT / 'article/motor-claims.md']:
+            self.assertIn(url, file.read_text(), file.name)
+            self.assertNotRegex(file.read_text(), r'(?i)\.mp4\b|video/README\.md')
 
 
 if __name__=='__main__':

@@ -184,50 +184,128 @@
       </section></div>`;
   }
 
+  function trainingDistribution() {
+    const { cohorts, unscored, awaitingOutcome } = source.modelEvidence;
+    const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const total = source.quality.joinedClaims;
+    const scored = total - unscored;
+    const known = scored - awaitingOutcome;
+    const split = cohorts.train.count + cohorts.holdout.count;
+    const late = cohorts.train.late + cohorts.maturity_gap.late + cohorts.holdout.late;
+    const row = (label, group) => `<tr>
+      <th scope="row">${label}<small>${day.format(new Date(group.start))} – ${day.format(new Date(group.end))}</small></th>
+      <td>${fmt(group.count)}</td><td>${fmt(group.late)}</td><td>${fmt(group.count - group.late)}</td>
+      <td><strong>${pct(group.late, group.count)}</strong></td></tr>`;
+    return `<section class="panel" data-test="model-distribution">
+      ${panelHead('Training and testing distribution', `Of ${fmt(total)} claims, ${fmt(scored)} were open at 48 hours and scored. For ${fmt(known)}, the seven-day window had ended.`)}
+      <table class="ml-distribution" aria-label="Claim outcomes by intake period, 2026 UTC">
+        <thead><tr><th scope="col">Intake · 2026</th><th scope="col">Claims</th><th scope="col">Late</th>
+          <th scope="col">On time</th><th scope="col">Late rate</th></tr></thead>
+        <tbody>${row('Training', cohorts.train)}${row('Time gap', cohorts.maturity_gap)}${row('Testing', cohorts.holdout)}</tbody>
+        <tfoot><tr><th scope="row">All known</th><td>${fmt(known)}</td><td>${fmt(late)}</td>
+          <td>${fmt(known - late)}</td><td>${pct(late, known)}</td></tr></tfoot>
+      </table>
+      <p class="sub ml-explain">We set aside ${fmt(cohorts.maturity_gap.count)} October claims with November deadlines to keep future outcomes out of training. Of the remaining ${fmt(split)}, <strong>${pct(cohorts.train.count, split)}</strong> were used for training and <strong>${pct(cohorts.holdout.count, split)}</strong> for testing.</p>
+    </section>`;
+  }
+
+  function featureImportance() {
+    const { features } = source.modelEvidence;
+    const limit = Math.max(1, ...features.map(feature => Math.abs(feature.weight)));
+    return `<section class="panel" data-test="feature-importance">
+      ${panelHead('Feature importance', 'The model combines three signals available at hour 48. Requests for updates carried the most weight.')}
+      <div class="ml-weights">${features.map(({ name, weight }) => `<div class="ml-weight">
+          <span>${escape(name)}</span><strong>${weight > 0 ? '+' : ''}${weight.toFixed(3)}</strong>
+          <div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:${100 * Math.abs(weight) / limit}%"></span></div>
+        </div>`).join('')}</div>
+      <p class="sub ml-explain">Longer bars show stronger associations on a common scale. The values are standardized coefficients. The signals overlap because status requests also count as contacts.</p>
+    </section>`;
+  }
+
+  function confusionMatrix(capacity, hits) {
+    const { testCount, testBreachCount } = source.model;
+    const falseAlarms = capacity - hits;
+    const missed = testBreachCount - hits;
+    const onTime = testCount - testBreachCount;
+    const cell = (id, count, label, meaning) => `<td class="ml-${id}">
+      <strong data-test="matrix-${id}">${fmt(count)}</strong>${label} <abbr title="${meaning}">(${id.toUpperCase()})</abbr></td>`;
+    return `<section class="panel" data-test="confusion-matrix">
+      ${panelHead('Confusion matrix', `The top ${capacity} model scores form the review list. We checked all ${testCount} outcomes.`)}
+      <table class="ml-matrix" aria-label="Model selections compared with seven-day outcomes">
+        <thead><tr><th scope="col">Model decision</th><th scope="col">Late · ${testBreachCount}</th><th scope="col">On time · ${onTime}</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Selected<small>${capacity} claims</small></th>
+            ${cell('tp', hits, 'Correct flag', 'true positive')}${cell('fp', falseAlarms, 'False alarm', 'false positive')}</tr>
+          <tr><th scope="row">Outside list<small>${testCount - capacity} claims</small></th>
+            ${cell('fn', missed, 'Missed', 'false negative')}${cell('tn', onTime - falseAlarms, 'Correctly left out', 'true negative')}</tr>
+        </tbody>
+      </table>
+      <p class="sub ml-explain" data-test="model-recall"><strong>Recall · ${pct(hits, testBreachCount)}</strong> of late claims were selected. The other ${missed} fell outside the review list.</p>
+    </section>`;
+  }
+
+  function queueScenario() {
+    const { model } = source;
+    const eligible = rowByDomain.claims.filter(row => row.band !== 'Overdue' && row.score != null);
+    const flagged = eligible.filter(row => row.score >= state.cutoff).length;
+    return `<div class="two even ml-panels">
+      <section class="panel soft" data-test="model-example">
+        ${panelHead(`${hero.id} · ${hero.branch}`, `At ${utc(hero.scoreAt)}, the repair estimate was ${hero.docPending48h ? 'pending' : 'on file'}.`, tag(`${pct(hero.score, 1)} score`))}
+        <p class="sub">The customer made ${hero.contacts48h} contacts in the first 48 hours, including ${source.modelEvidence.heroStatusRequests} requests for updates. The fourth contact is visible at review and did not change the original score.</p>
+        <div class="row-meta">${button(`Review ${hero.id} in Insight Agent`, 'open-claim', 'model-review', { value: hero.id, style: 'link' })}</div>
+      </section>
+      <section class="panel soft" data-test="queue-scenario">
+        ${panelHead('Explore the current queue cutoff', `${eligible.length} of ${source.kpis.open} open claims have a score and are still within seven days. Changing this cutoff leaves the test and published KPIs unchanged.`)}
+        <div class="chips" role="group" aria-label="Open claims score cutoff">
+          ${button('Published cutoff', 'cutoff', 'cutoff-published', { value: model.scoreThreshold, selected: state.cutoff === model.scoreThreshold, style: 'chip' })}
+          ${button('Try 50% cutoff', 'cutoff', 'cutoff-tighten', { value: .5, selected: state.cutoff === .5, style: 'chip' })}</div>
+        <p class="note ml-explain" data-test="cutoff-queue">${fmt(flagged)} eligible open claims meet the ${pct(state.cutoff, 1)} score cutoff.</p>
+      </section>
+    </div>`;
+  }
+
   function claimsModel() {
     const model = source.model;
     const capacity = state.capacity;
     const selected = key => cite.rankings.filter(row => row[key] <= capacity && row.breached).length;
     const hits = selected('modelRank');
     const baseline = selected('baselineRank');
-    const runtimeQueue = rowByDomain.claims.filter(row => row.band !== 'Overdue' && row.score != null && row.score >= state.cutoff).length;
-    const series = [{ name: 'Logistic regression', numerator: hits, denominator: capacity },
+    const series = [{ name: model.algorithm, numerator: hits, denominator: capacity },
       { name: 'Estimate-pending rule', numerator: baseline, denominator: capacity, tone: 'risk' }];
-    return `<div class="stats">
-      ${stat('Training claims', fmt(model.trainCount), 'Labels available before the holdout')}
-      ${stat('Temporal holdout', fmt(model.testCount), model.testPeriod)}
-      ${stat('Observed breaches', fmt(model.testBreachCount), 'Holdout outcomes')}
-      ${stat('Review capacity', fmt(capacity), 'Equal slots for both rankings', '', 'review-slots')}
+    return `<div class="ml-summary" data-test="capacity">
+        <div>Training claims<strong>${fmt(model.trainCount)}</strong></div>
+        <div>Test claims<strong>${fmt(model.testCount)}</strong></div>
+        <div>Observed breaches<strong>${fmt(model.testBreachCount)}</strong></div>
+        <div class="ml-controls">Review capacity
+          <div class="chips" role="group" aria-label="Review capacity">${[20, model.selectedCount, 60].map(slots =>
+            button(slots + ' slots', 'capacity', 'capacity-' + slots, { value: slots, selected: slots === capacity, style: 'chip' })).join('')}</div>
+        </div>
       </div>
-      <div class="two">
+      <div class="two even ml-panels">
         <section class="panel" data-test="model-comparison">
-          ${panelHead('Breaches found at the same review capacity', 'Compare one historical ranking rule with logistic regression.')}
-          ${bars(series, { color: 'comparison', givenMax: capacity, key: 'holdout-chart' })}
-          <div class="detail-grid"><div><span class="detail-label">Model precision</span><strong>${pct(hits, capacity)}</strong></div>
-            <div><span class="detail-label">Rule precision</span><strong>${pct(baseline, capacity)}</strong></div>
-            <div><span class="detail-label">Model recall</span><strong>${pct(hits, model.testBreachCount)}</strong></div></div>
-          <p class="note">Seeded synthetic holdout. Use approved historical claims to estimate production performance.</p>
-        </section>
-        <section class="panel soft" data-test="capacity">
-          ${panelHead('Test a staffing limit', 'Choose how many claims a reviewer can inspect. Both rankings use the same limit.')}
-          <div class="chips">${[20, model.selectedCount, 60].map(slots => button(slots + ' slots', 'capacity', 'capacity-' + slots,
-            { value: slots, selected: slots === capacity, style: 'chip' })).join('')}</div>
-          <div class="row-meta"><p class="sub">Features at hour 48 include estimate status, contact count and status-request count. The training and holdout cohorts follow time order.</p></div>
-          <div class="stack" style="margin-top:.85rem">
-            <div><h3>Explore the current queue cutoff</h3><p class="sub">This control shows a scenario. The shared Gold KPI retains its published threshold.</p></div>
-            <div class="chips">${button('Published cutoff', 'cutoff', 'cutoff-published', { value: model.scoreThreshold, selected: state.cutoff === model.scoreThreshold, style: 'chip' })}
-              ${button('Try 50% cutoff', 'cutoff', 'cutoff-tighten', { value: .5, selected: state.cutoff === .5, style: 'chip' })}</div>
-            <p class="note" data-test="cutoff-queue">${fmt(runtimeQueue)} eligible open claims at ${(100 * state.cutoff).toFixed(1)}% score cutoff</p>
+          ${panelHead('Which method found more late claims?', 'The rule puts missing repair estimates first. The model ranks claims by risk. Both get the same number of reviews.')}
+          ${bars(series, { givenMax: capacity, color: 'comparison', key: 'holdout-chart' })}
+          <div class="ml-precision" data-test="precision">
+            <span>Model precision <strong>${pct(hits, capacity)}</strong></span>
+            <span>Rule precision <strong>${pct(baseline, capacity)}</strong></span>
           </div>
+          <p class="note" data-test="model-result">With <strong data-test="review-slots">${capacity}</strong> reviews, the model identified <strong>${hits - baseline} more late claims</strong> than the rule. ${hits} of the ${capacity} selected claims missed the deadline.</p>
         </section>
-      </div>`;
+        ${confusionMatrix(capacity, hits)}
+      </div>
+      <div class="two even ml-panels">${trainingDistribution()}${featureImportance()}</div>
+      ${queueScenario()}
+      <p class="sub">Synthetic example · These results measure which claims the team could identify. Estimating how many delays a team could prevent requires testing on real claims.</p>`;
   }
 
   function claimsPage() {
     const tab = state.claimsTab;
     const tabs = [['queue', 'Worklist'], ['eda', 'Ingestion & EDA'], ['model', 'Model evidence']];
     const content = { queue: claimQueue, eda: claimsEda, model: claimsModel };
-    return title('Claims productivity', 'Prioritize cases by the seven-day demo clock and inspect the signals that were available at the scoring cutoff.',
+    const lead = tab === 'model'
+      ? 'At 48 hours, which claims are most likely to miss the seven-day closure target?'
+      : 'Prioritize cases by the seven-day demo clock and inspect the signals that were available at the scoring cutoff.';
+    return title('Claims productivity', lead,
       '', actionLink('Open Insight Agent', 'review', 'claims-to-agent', 'secondary')) +
       `<div class="stack"><div class="chips" aria-label="Claims views">${tabs.map(([id, label]) =>
         button(label, 'claim-tab', 'claims-' + id, { selected: tab === id, value: id, style: 'chip' })).join('')}</div>${content[tab]()}</div>`;
@@ -611,9 +689,13 @@
     if (focusKey) screen.querySelector(`[data-test="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
   }
 
+  function routeHash(route) {
+    return route === 'claims' && state.claimsTab !== 'queue' ? '#claims/' + state.claimsTab : '#' + route;
+  }
+
   function go(route) {
     if (!Object.hasOwn(routes, route)) return;
-    if (location.hash !== '#' + route) history.pushState(null, '', '#' + route);
+    if (location.hash !== routeHash(route)) history.pushState(null, '', routeHash(route));
     state.active = route;
     draw();
     window.scrollTo(0, 0);
@@ -653,13 +735,26 @@
       notice('Demo reset. Pinned charts and queued tasks cleared.');
     },
     requirement(value, element) { state.requirement = value; redraw(element); },
-    'claim-tab'(value, element) { state.claimsTab = value; redraw(element); },
+    'claim-tab'(value, element) {
+      state.claimsTab = value;
+      history.replaceState(null, '', routeHash('claims'));
+      redraw(element);
+    },
     'claim-branch'(value, element) {
       state.claimBranch = state.claimBranch === value ? '' : value;
       redraw(element);
     },
-    capacity(value, element) { state.capacity = Number(value); redraw(element); },
-    cutoff(value, element) { state.cutoff = Number(value); redraw(element); },
+    capacity(value, element) {
+      state.capacity = Number(value);
+      redraw(element);
+      notice(screen.querySelector('[data-test="model-result"]').textContent + ' ' +
+        screen.querySelector('[data-test="model-recall"]').textContent);
+    },
+    cutoff(value, element) {
+      state.cutoff = Number(value);
+      redraw(element);
+      notice(screen.querySelector('[data-test="cutoff-queue"]').textContent);
+    },
     'open-claim': openClaim,
     'support-filter'(value, element) {
       const domain = state.active;
@@ -791,11 +886,12 @@
     notice('Internal demo task queued. ' + entry.receipt);
   });
 
-  window.addEventListener('popstate', () => {
-    const route = location.hash.slice(1);
+  function openLocation() {
+    const [route, tab] = location.hash.slice(1).split('/');
+    if (route === 'claims') state.claimsTab = ['eda', 'model'].includes(tab) ? tab : 'queue';
     state.active = Object.hasOwn(routes, route) ? route : 'overview';
     draw();
-  });
-  if (Object.hasOwn(routes, location.hash.slice(1))) state.active = location.hash.slice(1);
-  draw();
+  }
+  window.addEventListener('popstate', openLocation);
+  openLocation();
 })();

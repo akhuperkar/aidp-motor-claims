@@ -18,7 +18,19 @@ python3 -m http.server 8041 --bind 127.0.0.1
 
 Use [the claims app](http://127.0.0.1:8041/apps/offline-claims-app/) and [the six-page preview](http://127.0.0.1:8041/analytics/dashboard-preview/). You can also open the two index.html files directly. Stop the server with Ctrl+C before supplying environment-specific settings. The app simulates a local review. Refreshing resets in-memory decisions. Use [the demo guide](demo-guide.md) to rehearse.
 
-Optional local Spark test with a working Java 17 installation, a Python virtual environment and permission to bind loopback sockets
+### Explore the model offline
+
+1. Open **Claims productivity → Model evidence** or follow the [direct link](http://127.0.0.1:8041/apps/offline-claims-app/#claims/model) with the local server running.
+2. Switch between **20**, **39** and **60 slots**. Watch the comparison, precision, recall and confusion matrix change together. The same 154 test claims appear in every scenario.
+3. Scroll to **Training and testing distribution** and **Feature importance**. Check why the October gap is excluded and which signals were available at 48 hours.
+4. Try the **50% cutoff**. The number of flagged open claims falls from 12 to 3. The test matrix stays fixed. Select **Published cutoff** to restore the original scenario.
+5. Choose **Review CLM-1042 in Insight Agent** and find the fourth contact. Use Back to return to your selected capacity. Reload the model page to reset to 39 slots and the published cutoff.
+
+See [how to read the numbers](metrics-and-methodology.md#model-and-evidence) for the full breakdown.
+
+### Optional Spark rehearsal
+
+Use a working Java 17 installation, a Python virtual environment and permission to bind loopback sockets.
 
 ```sh
 python3 -m venv .venv

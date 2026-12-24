@@ -204,6 +204,70 @@ pre code { font-size: .82rem; }
 .funnel span { height: 16px; background: #49876b; display: block; border-right: 1px solid white; }
 .funnel span:nth-child(even) { background: #a3c2aa; }
 
+/* Claims model evidence */
+.ml-summary {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: center; padding: 15px 0; border-radius: 13px;
+  background: var(--green-deep); color: #e1f0e5; font-weight: 600; font-size: .85rem;
+}
+.ml-summary > div { padding: 0 clamp(14px, 1.65vw, 28px); }
+.ml-summary > div + div { border-left: 1px solid #497266; }
+.ml-summary strong { display: block; font-size: 1.9rem; line-height: 1.2; color: white; }
+.ml-controls .chips { margin-top: 5px; }
+.ml-controls .chip { background: transparent; border-color: #89ac9f; color: white; }
+.ml-controls .chip:hover { background: #326654; }
+.ml-controls .chip[aria-pressed="true"] { background: var(--lime); color: #173c2b; border-color: var(--lime); }
+.ml-controls .chip:focus-visible { outline-color: #fdd697; }
+.ml-panels { align-items: stretch; font-variant-numeric: tabular-nums; }
+.ml-panels .panel { display: flex; flex-direction: column; }
+.ml-precision { display: flex; flex-wrap: wrap; gap: 6px 1.6rem; margin: 1rem 0; color: var(--muted); font-size: .85rem; }
+.ml-precision strong { color: var(--ink); margin-left: .2rem; font-size: 1rem; }
+.ml-precision + .note { margin-top: auto; }
+.ml-explain { margin-top: .85rem; }
+.ml-matrix { border-collapse: separate; border-spacing: 5px; table-layout: fixed; width: calc(100% + 10px); margin: -7px -5px 0; }
+.ml-matrix th, .ml-matrix td { vertical-align: middle; border: 0; padding: .4rem; font-size: .8rem; text-align: center; }
+.ml-matrix th { background: transparent; }
+.ml-matrix th:first-child { text-align: left; padding-left: 0; width: 27%; }
+.ml-matrix td { border-radius: 8px; background: #f0f4f1; }
+.ml-matrix td strong { display: block; font-size: 1.45rem; line-height: 1.2; }
+.ml-matrix abbr { text-decoration: none; font-size: .72rem; white-space: nowrap; }
+.ml-matrix .ml-tp { background: var(--green); color: #fff; }
+.ml-matrix .ml-fn { background: var(--orange-bg); color: var(--orange); }
+.ml-matrix small, .ml-distribution small { display: block; margin-top: 2px; font-size: .76rem; font-weight: 500; }
+.ml-distribution th, .ml-distribution td { padding: .47rem .5rem; vertical-align: middle; }
+.ml-distribution tbody th { background: transparent; color: var(--ink); }
+.ml-distribution th:not(:first-child), .ml-distribution td { text-align: right; }
+.ml-distribution tfoot > tr > * { font-weight: 700; background: var(--light-green); color: var(--green-deep); border: 0; }
+.ml-distribution tbody tr:last-child > * { border-bottom: 0; }
+.ml-weights { display: grid; flex: 1; align-content: space-evenly; gap: 1rem; }
+.ml-weight { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: .9rem; font-weight: 600; }
+.ml-weight strong { color: var(--green); }
+.ml-weight .bar-track { grid-column: 1 / -1; height: 13px; }
+.ml-panels .tag { flex-shrink: 0; }
+@media (max-width: 1180px) {
+  .ml-summary { grid-template-columns: repeat(3, 1fr); }
+  .ml-summary .ml-controls { grid-column: 1 / -1; border: 0; margin-top: 12px; display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; }
+  .ml-controls .chips { margin-top: 0; }
+}
+@media (max-width: 1030px) {
+  .two.even.ml-panels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ml-summary { font-size: .75rem; align-items: end; }
+  .ml-summary > div { padding: 0 .6rem; }
+  .ml-summary strong { font-size: 1.45rem; margin-top: .2rem; }
+  .ml-summary .ml-controls { font-size: .84rem; }
+  .ml-panels .chip, .ml-summary .chip { min-height: 44px; }
+  .ml-controls .chips { width: 100%; }
+  .ml-controls .chip { padding: .42rem .3rem; flex: 1; }
+  .ml-panels .bar-list.compare .bar-row { grid-template-columns: 1fr auto; gap: 5px; }
+  .ml-panels .compare .bar-track { grid-row: 2; grid-column: 1 / -1; height: 10px; }
+  .ml-distribution th, .ml-distribution td, .ml-distribution th:first-child { font-size: .77rem; padding: .45rem .18rem; }
+  .ml-distribution small { font-size: .7rem; }
+  .ml-matrix th, .ml-matrix td { font-size: .76rem; padding: .4rem .12rem; }
+  .ml-matrix small { font-size: .7rem; }
+}
+
 @media (min-width: 1550px) {
   .nav-group a { font-size: .94rem; }
   .sub, table, .bar-row > span:first-child, .bar-row button { font-size: .92rem; }

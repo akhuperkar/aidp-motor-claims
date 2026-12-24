@@ -110,6 +110,45 @@ window.JUNIPER_DEMO_DATA = {
       "Status requests in the first 48h"
     ]
   },
+  "modelEvidence": {
+    "cohorts": {
+      "train": {
+        "start": "2026-09-01",
+        "end": "2026-10-24",
+        "count": 373,
+        "late": 76
+      },
+      "maturity_gap": {
+        "start": "2026-10-25",
+        "end": "2026-10-31",
+        "count": 53,
+        "late": 17
+      },
+      "holdout": {
+        "start": "2026-11-01",
+        "end": "2026-11-23",
+        "count": 154,
+        "late": 36
+      }
+    },
+    "unscored": 108,
+    "awaitingOutcome": 39,
+    "heroStatusRequests": 2,
+    "features": [
+      {
+        "name": "Status requests in the first 48h",
+        "weight": 0.8507810413941126
+      },
+      {
+        "name": "Contacts in the first 48h",
+        "weight": 0.4521233496411385
+      },
+      {
+        "name": "Repair estimate pending at 48h",
+        "weight": 0.23411029495702346
+      }
+    ]
+  },
   "heroClaimId": "CLM-1042",
   "claims": [
     {

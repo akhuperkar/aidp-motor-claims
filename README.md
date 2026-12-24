@@ -24,8 +24,9 @@ python3 -m http.server 8041 --bind 127.0.0.1
 ```
 
 1. Open [the worklist](http://127.0.0.1:8041/apps/offline-claims-app/). Select **Open claims queue → Review CLM-1042 → Prepare claim review**. Check the fourth contact and edit the suggested follow-up.
-2. Open [the dashboard](http://127.0.0.1:8041/analytics/dashboard-preview/). Choose **Branch performance → Pune → At risk**. Open CLM-1042. Check the four contacts and the target time.
-3. Compare the evidence with [the expected report](agents/testing/report.md). Stop the server with Ctrl+C.
+2. In **Claims productivity**, open [Model evidence](http://127.0.0.1:8041/apps/offline-claims-app/#claims/model). With 39 reviews, the model found **17 of 36 late claims** and the missing-estimate rule found **7**. Try 20 or 60 slots to see how many late claims each list catches. [See the screenshot and calculations](docs/metrics-and-methodology.md#model-and-evidence).
+3. Open [the dashboard](http://127.0.0.1:8041/analytics/dashboard-preview/). Choose **Branch performance → Pune → At risk**. Open CLM-1042. Check the four contacts and the target time.
+4. Compare the evidence with [the expected report](agents/testing/report.md). Stop the server with Ctrl+C.
 
 The offline app and preview work without an Oracle account. To run the Spark workflow, publish the marts and create the agents, follow [the cloud steps](docs/user-guide.md).
 

@@ -250,6 +250,34 @@ def eda_segments(claims):
     return segments
 
 
+def model_evidence(claims, report):
+    """Summarize the time split and fitted coefficients for the offline Model evidence view."""
+    groups = defaultdict(list)
+    for claim in claims:
+        groups[claim.cohort].append(claim)
+    cohorts = {}
+    for key in ("train", "maturity_gap", "holdout"):
+        group = groups[key]
+        dates = [claim.intimated_at.date().isoformat() for claim in group]
+        cohorts[key] = {
+            "start": min(dates, default=None), "end": max(dates, default=None), "count": len(group),
+            "late": sum(claim.breached_target for claim in group),
+        }
+    features = [
+        {"name": name, "weight": weight}
+        for name, weight in zip(report["features"], report["fit"]["standardizedCoefficients"], strict=True)
+    ]
+    hero = next((claim for claim in claims if claim.claim_id == HERO_CLAIM_ID), None)
+    return {
+        "cohorts": cohorts,
+        "unscored": len(groups["ineligible"]),
+        "awaitingOutcome": len(groups["immature"]),
+        "heroStatusRequests": (hero.features[FEATURE_COLUMNS.index("status_chasers_48h")]
+                               if hero and hero.features else None),
+        "features": sorted(features, key=lambda item: abs(item["weight"]), reverse=True),
+    }
+
+
 def write_json(path, payload):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
@@ -286,7 +314,8 @@ def prepare(staging, output, reuse_source):
     payload = {
         "asOf": utc_text(AS_OF), "targetDays": TARGET_DAYS, "scoreHours": SCORE_HOURS,
         "quality": quality, "kpis": kpis, "branches": branches, "eda": {"segments": eda},
-        "model": model, "heroClaimId": HERO_CLAIM_ID, "claims": open_queue,
+        "model": model, "modelEvidence": model_evidence(claims, model_report),
+        "heroClaimId": HERO_CLAIM_ID, "claims": open_queue,
     }
     hero = next((row for row in open_queue if row["id"] == HERO_CLAIM_ID), None)
     checks = {

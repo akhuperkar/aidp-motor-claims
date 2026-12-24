@@ -21,7 +21,17 @@ Start with the fictional Juniper Coast worklist. Make the synthetic snapshot and
 | [07:47](https://youtu.be/yNqOMabnPNQ?t=467) | Report | “While the report runs, remember the fourth contact. It tells the handler what changed after the score. The second specialist checks what the procedure allows.” |
 | [08:35](https://youtu.be/yNqOMabnPNQ?t=515) | Review proposal, match the reference and simulate approval | “We have agreed who should check the estimate. The customer record and payment state are unchanged.” |
 
-**Close**
+### Optional offline demonstration · 45 seconds
+
+Open **Claims productivity → Model evidence** in the offline app. This segment is separate from the recorded walkthrough.
+
+- **Start at 39 slots.** “If your team could review 39 claims, which would you pick? Looking for missing estimates found seven late cases. Combining three early signals found 17 with the same staffing.”
+- **Switch from 20 to 60.** “We caught 12 more late cases, but we also reviewed 28 more that finished on time. Where would you set the limit?”
+- **Open CLM-1042.** “Two of the three early contacts were requests for an update. The fourth contact came later, so the handler can see it, but the score didn’t use it.”
+
+These synthetic results show how ranking changes who gets attention. Measuring prevented delays requires a separate study. [Review the confusion matrix and feature weights](metrics-and-methodology.md#model-and-evidence).
+
+### Close
 
 “Which step takes your team the longest today, finding the case, finding the evidence or confirming the next action?”
 

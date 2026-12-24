@@ -14,12 +14,18 @@ import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/synthetic'
+APP = ROOT / 'apps/offline-claims-app'
 sys.path.insert(0, str(ROOT/'agents/tools/backlog-chart'))
 from chart_data import backlog_chart
 
 
 def read(path):
     return json.loads((ROOT/path).read_text(encoding='utf-8'))
+
+
+def app_payload(path):
+    """Read a bundled window assignment as JSON without running JavaScript."""
+    return json.loads(path.read_text(encoding='utf-8').split('=', 1)[1].strip().removesuffix(';'))
 
 
 def run(*args):
@@ -70,6 +76,20 @@ class ClaimsDemo(unittest.TestCase):
             for new,old in zip(regenerated,original):
                 self.assertAlmostEqual(float(new.pop('score') or -1),float(old.pop('score') or -1),places=8)
                 self.assertEqual(new,old)
+
+            rebuilt = app_payload(out.parent / 'app/demo-data.js')['modelEvidence']
+            shipped = app_payload(APP / 'claims-data.js')['modelEvidence']
+            for actual, expected in zip(rebuilt.pop('features'), shipped.pop('features'), strict=True):
+                self.assertEqual(actual['name'], expected['name'])
+                self.assertAlmostEqual(actual['weight'], expected['weight'], places=8)
+            self.assertEqual(rebuilt, shipped)
+
+            rankings = csv_rows(out / 'holdout_rankings.csv')
+            self.assertCountEqual(app_payload(APP / 'claims-reference.js')['rankings'], [
+                dict(id=row['claim_id'], breached=int(row['breached_target']),
+                     modelRank=int(row['model_rank']), baselineRank=int(row['baseline_rank']))
+                for row in rankings
+            ])
 
     def test_03_metrics(self):
         data=csv_rows(DATA/'gold_claim_features.csv')
@@ -167,6 +187,41 @@ class ClaimsDemo(unittest.TestCase):
             text = (ROOT / path).read_text()
             self.assertIn(url, text, path)
             self.assertNotRegex(text, r'(?i)\.mp4\b|video/README\.md')
+
+    def test_09_model_evidence(self):
+        payload = app_payload(APP / 'claims-data.js')
+        evidence = payload['modelEvidence']
+        report = read(DATA / 'model_evaluation.json')
+        for key in ('trainCount', 'testCount', 'testBreachCount', 'selectedCount', 'scoreThreshold'):
+            self.assertEqual(payload['model'][key], report[key])
+        claims = csv_rows(DATA / 'gold_claim_features.csv')
+        for cohort in ('train', 'maturity_gap', 'holdout'):
+            rows = [r for r in claims if r['model_cohort'] == cohort]
+            days = [r['intimated_at'][:10] for r in rows]
+            self.assertEqual(evidence['cohorts'][cohort], dict(
+                start=min(days), end=max(days), count=len(rows),
+                late=sum(int(r['breached_target']) for r in rows)))
+        self.assertEqual(evidence['unscored'], sum(r['model_cohort'] == 'ineligible' for r in claims))
+        self.assertEqual(evidence['awaitingOutcome'], sum(r['model_cohort'] == 'immature' for r in claims))
+        case = next(r for r in claims if r['claim_id'] == 'CLM-1042')
+        self.assertEqual(evidence['heroStatusRequests'], int(case['status_chasers_48h']))
+        weights = zip(report['features'], report['fit']['standardizedCoefficients'], strict=True)
+        self.assertEqual([(f['name'], f['weight']) for f in evidence['features']],
+                         sorted(weights, key=lambda pair: abs(pair[1]), reverse=True))
+
+        rankings = app_payload(APP / 'claims-reference.js')['rankings']
+        self.assertEqual(len(rankings), report['testCount'])
+        self.assertEqual(sum(r['breached'] for r in rankings), report['testBreachCount'])
+        # Columns are selected late, selected on time, missed late, excluded on time, rule hits.
+        for slots, expected in [(20, (11, 9, 25, 109, 3)), (39, (17, 22, 19, 96, 7)),
+                                (60, (23, 37, 13, 81, 11))]:
+            with self.subTest(slots=slots):
+                chosen = [r for r in rankings if r['modelRank'] <= slots]
+                others = [r for r in rankings if r['modelRank'] > slots]
+                hits = sum(r['breached'] for r in chosen)
+                missed = sum(r['breached'] for r in others)
+                rule = sum(r['breached'] for r in rankings if r['baselineRank'] <= slots)
+                self.assertEqual((hits, len(chosen) - hits, missed, len(others) - missed, rule), expected)
 
 
 if __name__=='__main__':
